@@ -1,0 +1,19 @@
+id = "jacket-jai"
+name = "Jai (Jacket)"
+version = "0.1.0"
+schema_version = 1
+authors = ["Jacket contributors"]
+description = "Jai support backed by Jacket's language server (jailsp): diagnostics, completion, hover, navigation and formatting."
+repository = "https://github.com/matteopolak/jacket-zed"
+
+[grammars.jai]
+repository = "https://github.com/matteopolak/jacket-zed"
+# A commit of this repository that holds the generated parser. It is a placeholder until the
+# repository is published: set it to the commit that carries grammar/src/parser.c. `just zed-stage`
+# writes a local repository and its commit here for a dev install.
+rev = "0000000000000000000000000000000000000000"
+path = "grammar"
+
+[language_servers.jailsp]
+name = "jailsp"
+languages = ["Jai"]

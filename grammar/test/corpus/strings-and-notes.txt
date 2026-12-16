@@ -1,0 +1,91 @@
+================================================================================
+strings with escapes
+================================================================================
+
+greeting := "hello \"world\"\n";
+url := "https://example.com/*not a comment*/";
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (string
+      (string_content)
+      (escape_sequence)
+      (string_content)
+      (escape_sequence)
+      (escape_sequence)))
+  (declaration
+    (identifier)
+    (string
+      (string_content))))
+
+================================================================================
+here strings
+================================================================================
+
+query :: #string SQL
+select * from t;
+SQL
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (here_string
+      (here_tag)
+      (string_content)
+      (here_tag_end))))
+
+================================================================================
+comments
+================================================================================
+
+// a line comment
+/* a /* nested */ block */
+value := 1; // trailing
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (comment)
+  (block_comment)
+  (declaration
+    (identifier)
+    (number))
+  (comment))
+
+================================================================================
+notes
+================================================================================
+
+Config :: struct {
+    name: string; @json(rename=title)
+    size: int; @skip
+}
+
+test_it :: () {} @test
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (struct
+      (declaration
+        (identifier)
+        (identifier))
+      (note)
+      (declaration
+        (identifier)
+        (identifier))
+      (note)))
+  (declaration
+    (identifier)
+    (procedure
+      (parameters)
+      (block))
+    (declaration_flag
+      (note))))

@@ -1,0 +1,135 @@
+================================================================================
+imports and loads
+================================================================================
+
+#import "Basic";
+Math :: #import "Math";
+#load "other.jai";
+lib :: #library,system "kernel32";
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (directive_expression
+      (import_directive
+        (string
+          (string_content)))))
+  (declaration
+    (identifier)
+    (directive_expression
+      (import_directive
+        (string
+          (string_content)))))
+  (directive_statement
+    (string
+      (string_content)))
+  (declaration
+    (identifier)
+    (directive)
+    (directive
+      (flag))
+    (string
+      (string_content))))
+
+================================================================================
+compile time
+================================================================================
+
+table :: #run build_table();
+#run {
+    print("done\n");
+}
+#assert size_of(int) == 8 "ints are wide";
+#if OS == .LINUX {
+    path :: "/tmp";
+} else {
+    path :: "tmp";
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (directive)
+    (identifier)
+    (arguments))
+  (expression_statement
+    (directive_expression
+      (run_directive
+        (block
+          (expression_statement
+            (identifier)
+            (arguments
+              (call_argument
+                (string
+                  (string_content)
+                  (escape_sequence)))))))))
+  (directive_statement
+    (identifier)
+    (arguments
+      (call_argument
+        (identifier)))
+    (operator)
+    (number)
+    (string
+      (string_content)))
+  (static_if
+    (identifier)
+    (operator)
+    (inferred_member
+      (identifier))
+    (block
+      (declaration
+        (identifier)
+        (string
+          (string_content))))
+    (block
+      (declaration
+        (identifier)
+        (string
+          (string_content))))))
+
+================================================================================
+code and insert
+================================================================================
+
+snippet :: #code a + b;
+#insert snippet;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (directive_expression
+      (code_directive
+        (identifier)
+        (operator)
+        (identifier))))
+  (expression_statement
+    (directive)
+    (identifier)))
+
+================================================================================
+asm blocks
+================================================================================
+
+pause :: () {
+    #asm {
+        pause;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (procedure
+      (parameters)
+      (block
+        (asm_block
+          (asm_item
+            (identifier)))))))

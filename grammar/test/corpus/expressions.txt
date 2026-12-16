@@ -1,0 +1,163 @@
+================================================================================
+operators and members
+================================================================================
+
+total := a + b * c - d.e.f;
+flag := x << 2 | y & mask;
+value := pointer.*;
+item := table[index].name;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (identifier)
+    (operator)
+    (identifier)
+    (operator)
+    (identifier)
+    (operator)
+    (identifier)
+    (member
+      (identifier))
+    (member
+      (identifier)))
+  (declaration
+    (identifier)
+    (identifier)
+    (operator)
+    (number)
+    (operator)
+    (identifier)
+    (operator)
+    (identifier))
+  (declaration
+    (identifier)
+    (identifier)
+    (dereference))
+  (declaration
+    (identifier)
+    (identifier)
+    (index
+      (identifier))
+    (member
+      (identifier))))
+
+================================================================================
+casts
+================================================================================
+
+a := cast(s64) b;
+c := cast,no_check(u8) d;
+e := xx f;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (cast_prefix
+      (identifier))
+    (identifier))
+  (declaration
+    (identifier)
+    (cast_prefix
+      (cast_flag)
+      (identifier))
+    (identifier))
+  (declaration
+    (identifier)
+    (xx_prefix)
+    (identifier)))
+
+================================================================================
+literals
+================================================================================
+
+names := string.["a", "b"];
+origin := Point.{ 1, 2 };
+inferred: Point = .{ x = 3, y = 4 };
+numbers := .[1, 0x2A, 1_000, 2.5e3, .5];
+letter := #char "A";
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (identifier)
+    (array_literal
+      (string
+        (string_content))
+      (string
+        (string_content))))
+  (declaration
+    (identifier)
+    (identifier)
+    (struct_literal
+      (field_initializer
+        (number))
+      (field_initializer
+        (number))))
+  (declaration
+    (identifier)
+    (identifier)
+    (struct_literal
+      (field_initializer
+        (identifier)
+        (number))
+      (field_initializer
+        (identifier)
+        (number))))
+  (declaration
+    (identifier)
+    (array_literal
+      (number)
+      (number)
+      (number)
+      (number)
+      (number)))
+  (declaration
+    (identifier)
+    (char_literal
+      (string
+        (string_content)))))
+
+================================================================================
+array types and polymorphic types
+================================================================================
+
+grid: [4][4] int;
+dynamic: [..] string;
+view: [] u8;
+generic :: (list: [] $T) {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (array_type_prefix
+      (number))
+    (array_type_prefix
+      (number))
+    (identifier))
+  (declaration
+    (identifier)
+    (array_type_prefix)
+    (identifier))
+  (declaration
+    (identifier)
+    (array_type_prefix)
+    (identifier))
+  (declaration
+    (identifier)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (array_type_prefix)
+          (polymorphic_type
+            (identifier))))
+      (block))))

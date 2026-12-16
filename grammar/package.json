@@ -1,0 +1,10 @@
+{
+  "name": "tree-sitter-jai",
+  "version": "0.1.0",
+  "description": "Tree-sitter grammar for the Jai language, for the jacket toolchain",
+  "license": "MIT OR Apache-2.0",
+  "private": true,
+  "main": "bindings/node",
+  "files": ["grammar.js", "src"],
+  "tree-sitter": [{ "scope": "source.jai", "file-types": ["jai"] }]
+}

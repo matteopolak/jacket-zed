@@ -1,0 +1,181 @@
+================================================================================
+procedure with named return
+================================================================================
+
+divide :: (a: int, b: int) -> quotient: int, ok: bool {
+    if b == 0 return 0, false;
+    return a / b, true;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (identifier))
+        (parameter
+          (identifier)
+          (identifier)))
+      (return_types
+        (return_value
+          (identifier)
+          (identifier))
+        (return_value
+          (identifier)
+          (identifier)))
+      (block
+        (if_statement
+          (identifier)
+          (operator)
+          (number)
+          (return_statement
+            (return_argument
+              (number))
+            (return_argument
+              (boolean))))
+        (return_statement
+          (return_argument
+            (identifier)
+            (operator)
+            (identifier))
+          (return_argument
+            (boolean)))))))
+
+================================================================================
+polymorphic and default parameters
+================================================================================
+
+first :: (items: [] $T, fallback: T = .{}) -> T {
+    return ifx items.count then items[0] else fallback;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (array_type_prefix)
+          (polymorphic_type
+            (identifier)))
+        (parameter
+          (identifier)
+          (identifier)
+          (struct_literal)))
+      (return_types
+        (return_value
+          (identifier)))
+      (block
+        (return_statement
+          (return_argument
+            (identifier)
+            (member
+              (identifier))
+            (keyword)
+            (identifier)
+            (index
+              (number))
+            (keyword)
+            (identifier)))))))
+
+================================================================================
+flags and foreign procedures
+================================================================================
+
+puts :: (text: *u8) -> s32 #foreign libc;
+hook :: (data: *void) #c_call {}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (operator)
+          (identifier)))
+      (return_types
+        (return_value
+          (identifier)))
+      (procedure_flag
+        (identifier))))
+  (declaration
+    (identifier)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (operator)
+          (identifier)))
+      (procedure_flag)
+      (block))))
+
+================================================================================
+lambdas
+================================================================================
+
+twice := (x: int) => x * 2;
+bump := x => x + 1;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (identifier))))
+    (keyword)
+    (identifier)
+    (operator)
+    (number))
+  (declaration
+    (identifier)
+    (identifier)
+    (keyword)
+    (identifier)
+    (operator)
+    (number)))
+
+================================================================================
+calls and context arguments
+================================================================================
+
+make(1, "two", flag = true);
+build(a, b,, allocator = temp);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (identifier)
+    (arguments
+      (call_argument
+        (number))
+      (call_argument
+        (string
+          (string_content)))
+      (call_argument
+        (identifier)
+        (boolean))))
+  (expression_statement
+    (identifier)
+    (arguments
+      (call_argument
+        (identifier))
+      (call_argument
+        (identifier))
+      (call_argument
+        (identifier)
+        (identifier)))))

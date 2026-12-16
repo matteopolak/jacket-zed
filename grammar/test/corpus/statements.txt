@@ -1,0 +1,184 @@
+================================================================================
+if, else and switch
+================================================================================
+
+if a < b {
+    swap(*a, *b);
+} else if a == b {
+    same();
+} else {
+    keep();
+}
+
+if kind == {
+    case .A; run_a();
+    case .B; #through;
+    case; other();
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (if_statement
+    (identifier)
+    (operator)
+    (identifier)
+    (block
+      (expression_statement
+        (identifier)
+        (arguments
+          (call_argument
+            (operator)
+            (identifier))
+          (call_argument
+            (operator)
+            (identifier)))))
+    (if_statement
+      (identifier)
+      (operator)
+      (identifier)
+      (block
+        (expression_statement
+          (identifier)
+          (arguments)))
+      (block
+        (expression_statement
+          (identifier)
+          (arguments)))))
+  (if_statement
+    (identifier)
+    (switch_body
+      (case_clause
+        (inferred_member
+          (identifier))
+        (expression_statement
+          (identifier)
+          (arguments)))
+      (case_clause
+        (inferred_member
+          (identifier)))
+      (case_clause
+        (expression_statement
+          (identifier)
+          (arguments))))))
+
+================================================================================
+loops
+================================================================================
+
+for 0..9 print("%\n", it);
+for *item, index: items item.seen = true;
+while running {
+    step();
+    if done break;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (for_statement
+    (number)
+    (operator)
+    (number)
+    (expression_statement
+      (identifier)
+      (arguments
+        (call_argument
+          (string
+            (string_content)
+            (escape_sequence)))
+        (call_argument
+          (identifier)))))
+  (for_statement
+    (operator)
+    (identifier)
+    (identifier)
+    (identifier)
+    (assignment
+      (identifier)
+      (member
+        (identifier))
+      (boolean)))
+  (while_statement
+    (identifier)
+    (block
+      (expression_statement
+        (identifier)
+        (arguments))
+      (if_statement
+        (identifier)
+        (break_statement)))))
+
+================================================================================
+defer, return and push_context
+================================================================================
+
+work :: () -> int {
+    defer cleanup();
+    push_context my_context {
+        run();
+    }
+    return 1;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (procedure
+      (parameters)
+      (return_types
+        (return_value
+          (identifier)))
+      (block
+        (defer_statement
+          (expression_statement
+            (identifier)
+            (arguments)))
+        (push_context_statement
+          (identifier)
+          (block
+            (expression_statement
+              (identifier)
+              (arguments))))
+        (return_statement
+          (return_argument
+            (number)))))))
+
+================================================================================
+statement ends at the line when there is no semicolon after a brace
+================================================================================
+
+main :: () {
+    callback := () { log("hi"); }
+    *pointer = 4;
+    other();
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (procedure
+      (parameters)
+      (block
+        (declaration
+          (identifier)
+          (procedure
+            (parameters)
+            (block
+              (expression_statement
+                (identifier)
+                (arguments
+                  (call_argument
+                    (string
+                      (string_content))))))))
+        (assignment
+          (operator)
+          (identifier)
+          (number))
+        (expression_statement
+          (identifier)
+          (arguments))))))

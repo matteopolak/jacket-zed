@@ -1,0 +1,22 @@
+[package]
+name = "jacket-zed"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Jai language support for Zed, backed by Jacket's language server"
+publish = false
+
+# The extension is built on its own for wasm, outside the compiler's workspace.
+[workspace]
+
+[lib]
+path = "src/lib.rs"
+crate-type = ["cdylib"]
+
+[dependencies]
+zed_extension_api = "0.7.0"
+
+[profile.release]
+opt-level = "s"
+lto = true
+strip = true

@@ -1,0 +1,136 @@
+================================================================================
+constants and variables
+================================================================================
+
+limit :: 10;
+count := 0;
+name: string = "jai";
+ratio: float;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (number))
+  (declaration
+    (identifier)
+    (number))
+  (declaration
+    (identifier)
+    (identifier)
+    (string
+      (string_content)))
+  (declaration
+    (identifier)
+    (identifier)))
+
+================================================================================
+several names
+================================================================================
+
+a, b := pair();
+ok:, value = lookup(key);
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (identifier)
+    (identifier)
+    (arguments))
+  (declaration
+    (identifier)
+    (identifier)
+    (identifier)
+    (arguments
+      (call_argument
+        (identifier)))))
+
+================================================================================
+modifiers and flags
+================================================================================
+
+using base: Base;
+#as shared: int;
+buffer: [64] u8 #align 16 = ---;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (declaration_modifier)
+    (identifier)
+    (identifier))
+  (declaration
+    (declaration_modifier)
+    (identifier)
+    (identifier))
+  (declaration
+    (identifier)
+    (array_type_prefix
+      (number))
+    (identifier)
+    (declaration_flag
+      (number))
+    (uninitialized)))
+
+================================================================================
+struct, union and enum
+================================================================================
+
+Point :: struct {
+    x, y: float;
+}
+
+Shape :: union {
+    circle: float;
+    square: float;
+}
+
+Mode :: enum u8 {
+    OFF;
+    ON :: 2;
+}
+
+Flags :: enum_flags {
+    READ;
+    WRITE;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (struct
+      (declaration
+        (identifier)
+        (identifier)
+        (identifier))))
+  (declaration
+    (identifier)
+    (struct
+      (declaration
+        (identifier)
+        (identifier))
+      (declaration
+        (identifier)
+        (identifier))))
+  (declaration
+    (identifier)
+    (enum
+      (identifier)
+      (enum_item
+        (identifier))
+      (enum_item
+        (identifier)
+        (number))))
+  (declaration
+    (identifier)
+    (enum
+      (enum_item
+        (identifier))
+      (enum_item
+        (identifier)))))

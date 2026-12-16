@@ -1,0 +1,23 @@
+{
+  "$schema": "https://tree-sitter.github.io/tree-sitter/assets/schemas/config.schema.json",
+  "grammars": [
+    {
+      "name": "jai",
+      "camelcase": "Jai",
+      "title": "Jai",
+      "scope": "source.jai",
+      "path": ".",
+      "file-types": ["jai"],
+      "highlights": "../languages/jai/highlights.scm",
+      "injections": "../languages/jai/injections.scm",
+      "locals": [],
+      "tags": []
+    }
+  ],
+  "metadata": {
+    "version": "0.1.0",
+    "license": "MIT OR Apache-2.0",
+    "description": "Tree-sitter grammar for the Jai language, for the jacket toolchain",
+    "links": { "repository": "https://github.com/matteopolak/jacket" }
+  }
+}
