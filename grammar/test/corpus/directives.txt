@@ -103,11 +103,10 @@ snippet :: #code a + b;
 (source_file
   (declaration
     (identifier)
-    (directive_expression
-      (code_directive
-        (identifier)
-        (operator)
-        (identifier))))
+    (directive)
+    (identifier)
+    (operator)
+    (identifier))
   (expression_statement
     (directive)
     (identifier)))
@@ -128,7 +127,8 @@ pause :: () {
   (declaration
     (identifier)
     (procedure
-      (parameters)
+      (parameters))
+    (procedure_body
       (block
         (asm_block
           (asm_item

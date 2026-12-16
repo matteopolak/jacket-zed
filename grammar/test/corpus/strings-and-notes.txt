@@ -76,16 +76,19 @@ test_it :: () {} @test
     (struct
       (declaration
         (identifier)
-        (identifier))
+        (declared_type
+          (identifier)))
       (note)
       (declaration
         (identifier)
-        (identifier))
+        (declared_type
+          (identifier)))
       (note)))
   (declaration
     (identifier)
     (procedure
-      (parameters)
+      (parameters))
+    (procedure_body
       (block))
     (declaration_flag
       (note))))

@@ -18,12 +18,14 @@ ratio: float;
     (number))
   (declaration
     (identifier)
-    (identifier)
+    (declared_type
+      (identifier))
     (string
       (string_content)))
   (declaration
     (identifier)
-    (identifier)))
+    (declared_type
+      (identifier))))
 
 ================================================================================
 several names
@@ -62,16 +64,19 @@ buffer: [64] u8 #align 16 = ---;
   (declaration
     (declaration_modifier)
     (identifier)
-    (identifier))
+    (declared_type
+      (identifier)))
   (declaration
     (declaration_modifier)
     (identifier)
-    (identifier))
+    (declared_type
+      (identifier)))
   (declaration
     (identifier)
-    (array_type_prefix
-      (number))
-    (identifier)
+    (declared_type
+      (array_type_prefix
+        (number))
+      (identifier))
     (declaration_flag
       (number))
     (uninitialized)))
@@ -108,16 +113,19 @@ Flags :: enum_flags {
       (declaration
         (identifier)
         (identifier)
-        (identifier))))
+        (declared_type
+          (identifier)))))
   (declaration
     (identifier)
     (struct
       (declaration
         (identifier)
-        (identifier))
+        (declared_type
+          (identifier)))
       (declaration
         (identifier)
-        (identifier))))
+        (declared_type
+          (identifier)))))
   (declaration
     (identifier)
     (enum

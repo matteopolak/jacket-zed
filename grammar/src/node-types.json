@@ -35,6 +35,10 @@
           "named": true
         },
         {
+          "type": "assign_operator",
+          "named": true
+        },
+        {
           "type": "block",
           "named": true
         },
@@ -136,6 +140,18 @@
         },
         {
           "type": "procedure",
+          "named": true
+        },
+        {
+          "type": "procedure_body",
+          "named": true
+        },
+        {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
           "named": true
         },
         {
@@ -286,6 +302,14 @@
           "named": true
         },
         {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
+          "named": true
+        },
+        {
           "type": "scope_identifier",
           "named": true
         },
@@ -363,64 +387,12 @@
         "required": true,
         "types": [
           {
-            "type": "%=",
-            "named": false
-          },
-          {
-            "type": "&&=",
-            "named": false
-          },
-          {
-            "type": "&=",
-            "named": false
-          },
-          {
-            "type": "*=",
-            "named": false
-          },
-          {
-            "type": "+=",
-            "named": false
-          },
-          {
-            "type": "-=",
-            "named": false
-          },
-          {
-            "type": "/=",
-            "named": false
-          },
-          {
-            "type": "<<<=",
-            "named": false
-          },
-          {
-            "type": "<<=",
-            "named": false
-          },
-          {
             "type": "=",
             "named": false
           },
           {
-            "type": ">>=",
-            "named": false
-          },
-          {
-            "type": ">>>=",
-            "named": false
-          },
-          {
-            "type": "^=",
-            "named": false
-          },
-          {
-            "type": "|=",
-            "named": false
-          },
-          {
-            "type": "||=",
-            "named": false
+            "type": "assign_operator",
+            "named": true
           }
         ]
       },
@@ -561,6 +533,14 @@
             "named": true
           },
           {
+            "type": "procedure_flag",
+            "named": true
+          },
+          {
+            "type": "return_types",
+            "named": true
+          },
+          {
             "type": "scope_identifier",
             "named": true
           },
@@ -599,6 +579,10 @@
             "named": false
           },
           {
+            "type": ":",
+            "named": false
+          },
+          {
             "type": "=>",
             "named": false
           },
@@ -612,6 +596,10 @@
           },
           {
             "type": "array_type_prefix",
+            "named": true
+          },
+          {
+            "type": "assign_operator",
             "named": true
           },
           {
@@ -724,6 +712,18 @@
           },
           {
             "type": "procedure",
+            "named": true
+          },
+          {
+            "type": "procedure_body",
+            "named": true
+          },
+          {
+            "type": "procedure_flag",
+            "named": true
+          },
+          {
+            "type": "return_types",
             "named": true
           },
           {
@@ -876,6 +876,14 @@
         },
         {
           "type": "procedure",
+          "named": true
+        },
+        {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
           "named": true
         },
         {
@@ -1164,6 +1172,14 @@
             "named": true
           },
           {
+            "type": "procedure_flag",
+            "named": true
+          },
+          {
+            "type": "return_types",
+            "named": true
+          },
+          {
             "type": "scope_identifier",
             "named": true
           },
@@ -1198,6 +1214,14 @@
             "named": false
           },
           {
+            "type": ":",
+            "named": false
+          },
+          {
+            "type": "=",
+            "named": false
+          },
+          {
             "type": "=>",
             "named": false
           },
@@ -1211,6 +1235,10 @@
           },
           {
             "type": "array_type_prefix",
+            "named": true
+          },
+          {
+            "type": "assign_operator",
             "named": true
           },
           {
@@ -1326,6 +1354,18 @@
             "named": true
           },
           {
+            "type": "procedure_body",
+            "named": true
+          },
+          {
+            "type": "procedure_flag",
+            "named": true
+          },
+          {
+            "type": "return_types",
+            "named": true
+          },
+          {
             "type": "scope_identifier",
             "named": true
           },
@@ -1366,6 +1406,10 @@
         },
         {
           "type": "array_type_prefix",
+          "named": true
+        },
+        {
+          "type": "assign_operator",
           "named": true
         },
         {
@@ -1470,6 +1514,18 @@
         },
         {
           "type": "procedure",
+          "named": true
+        },
+        {
+          "type": "procedure_body",
+          "named": true
+        },
+        {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
           "named": true
         },
         {
@@ -1668,6 +1724,10 @@
           "named": true
         },
         {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
           "type": "push_context_statement",
           "named": true
         },
@@ -1677,6 +1737,10 @@
         },
         {
           "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "return_types",
           "named": true
         },
         {
@@ -1843,6 +1907,14 @@
           "named": true
         },
         {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
+          "named": true
+        },
+        {
           "type": "scope_identifier",
           "named": true
         },
@@ -1999,6 +2071,14 @@
           "named": true
         },
         {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
+          "named": true
+        },
+        {
           "type": "scope_identifier",
           "named": true
         },
@@ -2051,150 +2131,14 @@
     "fields": {},
     "children": {
       "multiple": true,
-      "required": false,
+      "required": true,
       "types": [
-        {
-          "type": "arguments",
-          "named": true
-        },
-        {
-          "type": "array_literal",
-          "named": true
-        },
-        {
-          "type": "array_type_prefix",
-          "named": true
-        },
         {
           "type": "block",
           "named": true
         },
         {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "cast_call",
-          "named": true
-        },
-        {
-          "type": "cast_prefix",
-          "named": true
-        },
-        {
-          "type": "char_literal",
-          "named": true
-        },
-        {
-          "type": "context",
-          "named": true
-        },
-        {
-          "type": "dereference",
-          "named": true
-        },
-        {
-          "type": "directive",
-          "named": true
-        },
-        {
-          "type": "directive_expression",
-          "named": true
-        },
-        {
           "type": "directive_flags",
-          "named": true
-        },
-        {
-          "type": "enum",
-          "named": true
-        },
-        {
-          "type": "here_string",
-          "named": true
-        },
-        {
-          "type": "identifier",
-          "named": true
-        },
-        {
-          "type": "index",
-          "named": true
-        },
-        {
-          "type": "inferred_member",
-          "named": true
-        },
-        {
-          "type": "inline_keyword",
-          "named": true
-        },
-        {
-          "type": "keyword",
-          "named": true
-        },
-        {
-          "type": "member",
-          "named": true
-        },
-        {
-          "type": "null",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "operator",
-          "named": true
-        },
-        {
-          "type": "operator_name",
-          "named": true
-        },
-        {
-          "type": "parenthesized_expression",
-          "named": true
-        },
-        {
-          "type": "polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "postfix_cast",
-          "named": true
-        },
-        {
-          "type": "procedure",
-          "named": true
-        },
-        {
-          "type": "scope_identifier",
-          "named": true
-        },
-        {
-          "type": "string",
-          "named": true
-        },
-        {
-          "type": "struct",
-          "named": true
-        },
-        {
-          "type": "struct_literal",
-          "named": true
-        },
-        {
-          "type": "uninitialized",
-          "named": true
-        },
-        {
-          "type": "using_filter",
-          "named": true
-        },
-        {
-          "type": "xx_prefix",
           "named": true
         }
       ]
@@ -2356,6 +2300,14 @@
             "named": true
           },
           {
+            "type": "procedure_flag",
+            "named": true
+          },
+          {
+            "type": "return_types",
+            "named": true
+          },
+          {
             "type": "scope_identifier",
             "named": true
           },
@@ -2382,159 +2334,11 @@
         ]
       },
       "type": {
-        "multiple": true,
+        "multiple": false,
         "required": false,
         "types": [
           {
-            "type": "#ifx",
-            "named": false
-          },
-          {
-            "type": "=>",
-            "named": false
-          },
-          {
-            "type": "arguments",
-            "named": true
-          },
-          {
-            "type": "array_literal",
-            "named": true
-          },
-          {
-            "type": "array_type_prefix",
-            "named": true
-          },
-          {
-            "type": "block",
-            "named": true
-          },
-          {
-            "type": "boolean",
-            "named": true
-          },
-          {
-            "type": "cast_call",
-            "named": true
-          },
-          {
-            "type": "cast_prefix",
-            "named": true
-          },
-          {
-            "type": "char_literal",
-            "named": true
-          },
-          {
-            "type": "context",
-            "named": true
-          },
-          {
-            "type": "dereference",
-            "named": true
-          },
-          {
-            "type": "directive",
-            "named": true
-          },
-          {
-            "type": "directive_expression",
-            "named": true
-          },
-          {
-            "type": "enum",
-            "named": true
-          },
-          {
-            "type": "here_string",
-            "named": true
-          },
-          {
-            "type": "identifier",
-            "named": true
-          },
-          {
-            "type": "ifx",
-            "named": false
-          },
-          {
-            "type": "index",
-            "named": true
-          },
-          {
-            "type": "inferred_member",
-            "named": true
-          },
-          {
-            "type": "inline_keyword",
-            "named": true
-          },
-          {
-            "type": "interface",
-            "named": false
-          },
-          {
-            "type": "keyword",
-            "named": true
-          },
-          {
-            "type": "member",
-            "named": true
-          },
-          {
-            "type": "null",
-            "named": true
-          },
-          {
-            "type": "number",
-            "named": true
-          },
-          {
-            "type": "operator",
-            "named": true
-          },
-          {
-            "type": "operator_name",
-            "named": true
-          },
-          {
-            "type": "parenthesized_expression",
-            "named": true
-          },
-          {
-            "type": "polymorphic_type",
-            "named": true
-          },
-          {
-            "type": "postfix_cast",
-            "named": true
-          },
-          {
-            "type": "procedure",
-            "named": true
-          },
-          {
-            "type": "scope_identifier",
-            "named": true
-          },
-          {
-            "type": "string",
-            "named": true
-          },
-          {
-            "type": "struct",
-            "named": true
-          },
-          {
-            "type": "struct_literal",
-            "named": true
-          },
-          {
-            "type": "uninitialized",
-            "named": true
-          },
-          {
-            "type": "xx_prefix",
+            "type": "declared_type",
             "named": true
           }
         ]
@@ -2552,6 +2356,14 @@
             "named": false
           },
           {
+            "type": ":",
+            "named": false
+          },
+          {
+            "type": "=",
+            "named": false
+          },
+          {
             "type": "=>",
             "named": false
           },
@@ -2565,6 +2377,10 @@
           },
           {
             "type": "array_type_prefix",
+            "named": true
+          },
+          {
+            "type": "assign_operator",
             "named": true
           },
           {
@@ -2677,6 +2493,18 @@
           },
           {
             "type": "procedure",
+            "named": true
+          },
+          {
+            "type": "procedure_body",
+            "named": true
+          },
+          {
+            "type": "procedure_flag",
+            "named": true
+          },
+          {
+            "type": "return_types",
             "named": true
           },
           {
@@ -2831,6 +2659,14 @@
           "named": true
         },
         {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
+          "named": true
+        },
+        {
           "type": "scope_identifier",
           "named": true
         },
@@ -2982,6 +2818,14 @@
           "named": true
         },
         {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
+          "named": true
+        },
+        {
           "type": "scope_identifier",
           "named": true
         },
@@ -3026,6 +2870,161 @@
         },
         {
           "type": "using_filter",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
+    "type": "declared_type",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "arguments",
+          "named": true
+        },
+        {
+          "type": "array_literal",
+          "named": true
+        },
+        {
+          "type": "array_type_prefix",
+          "named": true
+        },
+        {
+          "type": "block",
+          "named": true
+        },
+        {
+          "type": "boolean",
+          "named": true
+        },
+        {
+          "type": "cast_call",
+          "named": true
+        },
+        {
+          "type": "cast_prefix",
+          "named": true
+        },
+        {
+          "type": "char_literal",
+          "named": true
+        },
+        {
+          "type": "context",
+          "named": true
+        },
+        {
+          "type": "dereference",
+          "named": true
+        },
+        {
+          "type": "directive",
+          "named": true
+        },
+        {
+          "type": "directive_expression",
+          "named": true
+        },
+        {
+          "type": "enum",
+          "named": true
+        },
+        {
+          "type": "here_string",
+          "named": true
+        },
+        {
+          "type": "identifier",
+          "named": true
+        },
+        {
+          "type": "index",
+          "named": true
+        },
+        {
+          "type": "inferred_member",
+          "named": true
+        },
+        {
+          "type": "inline_keyword",
+          "named": true
+        },
+        {
+          "type": "keyword",
+          "named": true
+        },
+        {
+          "type": "member",
+          "named": true
+        },
+        {
+          "type": "null",
+          "named": true
+        },
+        {
+          "type": "number",
+          "named": true
+        },
+        {
+          "type": "operator",
+          "named": true
+        },
+        {
+          "type": "operator_name",
+          "named": true
+        },
+        {
+          "type": "parenthesized_expression",
+          "named": true
+        },
+        {
+          "type": "polymorphic_type",
+          "named": true
+        },
+        {
+          "type": "postfix_cast",
+          "named": true
+        },
+        {
+          "type": "procedure",
+          "named": true
+        },
+        {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
+          "named": true
+        },
+        {
+          "type": "scope_identifier",
+          "named": true
+        },
+        {
+          "type": "string",
+          "named": true
+        },
+        {
+          "type": "struct",
+          "named": true
+        },
+        {
+          "type": "struct_literal",
+          "named": true
+        },
+        {
+          "type": "uninitialized",
+          "named": true
+        },
+        {
+          "type": "xx_prefix",
           "named": true
         }
       ]
@@ -3299,6 +3298,10 @@
           "named": true
         },
         {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
           "type": "push_context_statement",
           "named": true
         },
@@ -3308,6 +3311,10 @@
         },
         {
           "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "return_types",
           "named": true
         },
         {
@@ -3332,6 +3339,10 @@
         },
         {
           "type": "uninitialized",
+          "named": true
+        },
+        {
+          "type": "using_filter",
           "named": true
         },
         {
@@ -3475,6 +3486,14 @@
         },
         {
           "type": "procedure",
+          "named": true
+        },
+        {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
           "named": true
         },
         {
@@ -3630,6 +3649,14 @@
         },
         {
           "type": "procedure",
+          "named": true
+        },
+        {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
           "named": true
         },
         {
@@ -3789,6 +3816,14 @@
         },
         {
           "type": "procedure",
+          "named": true
+        },
+        {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
           "named": true
         },
         {
@@ -3952,6 +3987,14 @@
           "named": true
         },
         {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
+          "named": true
+        },
+        {
           "type": "scope_identifier",
           "named": true
         },
@@ -4107,6 +4150,14 @@
           "named": true
         },
         {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
+          "named": true
+        },
+        {
           "type": "scope_identifier",
           "named": true
         },
@@ -4255,6 +4306,18 @@
         },
         {
           "type": "procedure",
+          "named": true
+        },
+        {
+          "type": "procedure_body",
+          "named": true
+        },
+        {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
           "named": true
         },
         {
@@ -4421,6 +4484,14 @@
             "named": true
           },
           {
+            "type": "procedure_flag",
+            "named": true
+          },
+          {
+            "type": "return_types",
+            "named": true
+          },
+          {
             "type": "scope_identifier",
             "named": true
           },
@@ -4455,6 +4526,10 @@
             "named": false
           },
           {
+            "type": ":",
+            "named": false
+          },
+          {
             "type": "=>",
             "named": false
           },
@@ -4468,6 +4543,10 @@
           },
           {
             "type": "array_type_prefix",
+            "named": true
+          },
+          {
+            "type": "assign_operator",
             "named": true
           },
           {
@@ -4583,6 +4662,18 @@
             "named": true
           },
           {
+            "type": "procedure_body",
+            "named": true
+          },
+          {
+            "type": "procedure_flag",
+            "named": true
+          },
+          {
+            "type": "return_types",
+            "named": true
+          },
+          {
             "type": "scope_identifier",
             "named": true
           },
@@ -4623,6 +4714,10 @@
         },
         {
           "type": "array_type_prefix",
+          "named": true
+        },
+        {
+          "type": "assign_operator",
           "named": true
         },
         {
@@ -4727,6 +4822,18 @@
         },
         {
           "type": "procedure",
+          "named": true
+        },
+        {
+          "type": "procedure_body",
+          "named": true
+        },
+        {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
           "named": true
         },
         {
@@ -4979,6 +5086,14 @@
             "named": true
           },
           {
+            "type": "procedure_flag",
+            "named": true
+          },
+          {
+            "type": "return_types",
+            "named": true
+          },
+          {
             "type": "scope_identifier",
             "named": true
           },
@@ -5123,6 +5238,14 @@
         },
         {
           "type": "procedure",
+          "named": true
+        },
+        {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
           "named": true
         },
         {
@@ -5405,6 +5528,14 @@
             "named": true
           },
           {
+            "type": "procedure_flag",
+            "named": true
+          },
+          {
+            "type": "return_types",
+            "named": true
+          },
+          {
             "type": "scope_identifier",
             "named": true
           },
@@ -5676,6 +5807,14 @@
           "named": true
         },
         {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
+          "named": true
+        },
+        {
           "type": "scope_identifier",
           "named": true
         },
@@ -5823,6 +5962,14 @@
           "named": true
         },
         {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
+          "named": true
+        },
+        {
           "type": "scope_identifier",
           "named": true
         },
@@ -5906,6 +6053,10 @@
             "named": false
           },
           {
+            "type": ":",
+            "named": false
+          },
+          {
             "type": "=>",
             "named": false
           },
@@ -5919,6 +6070,10 @@
           },
           {
             "type": "array_type_prefix",
+            "named": true
+          },
+          {
+            "type": "assign_operator",
             "named": true
           },
           {
@@ -6031,6 +6186,18 @@
           },
           {
             "type": "procedure",
+            "named": true
+          },
+          {
+            "type": "procedure_body",
+            "named": true
+          },
+          {
+            "type": "procedure_flag",
+            "named": true
+          },
+          {
+            "type": "return_types",
             "named": true
           },
           {
@@ -6202,6 +6369,14 @@
             "named": true
           },
           {
+            "type": "procedure_flag",
+            "named": true
+          },
+          {
+            "type": "return_types",
+            "named": true
+          },
+          {
             "type": "scope_identifier",
             "named": true
           },
@@ -6346,6 +6521,14 @@
         },
         {
           "type": "procedure",
+          "named": true
+        },
+        {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
           "named": true
         },
         {
@@ -6545,6 +6728,14 @@
           "named": true
         },
         {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
+          "named": true
+        },
+        {
           "type": "scope_identifier",
           "named": true
         },
@@ -6574,32 +6765,28 @@
   {
     "type": "procedure",
     "named": true,
-    "fields": {
-      "body": {
-        "multiple": false,
-        "required": false,
-        "types": [
-          {
-            "type": "block",
-            "named": true
-          }
-        ]
-      }
-    },
+    "fields": {},
     "children": {
-      "multiple": true,
+      "multiple": false,
       "required": true,
       "types": [
         {
           "type": "parameters",
           "named": true
-        },
+        }
+      ]
+    }
+  },
+  {
+    "type": "procedure_body",
+    "named": true,
+    "fields": {},
+    "children": {
+      "multiple": false,
+      "required": true,
+      "types": [
         {
-          "type": "procedure_flag",
-          "named": true
-        },
-        {
-          "type": "return_types",
+          "type": "block",
           "named": true
         }
       ]
@@ -6614,59 +6801,7 @@
       "required": false,
       "types": [
         {
-          "type": "arguments",
-          "named": true
-        },
-        {
-          "type": "array_literal",
-          "named": true
-        },
-        {
-          "type": "array_type_prefix",
-          "named": true
-        },
-        {
           "type": "block",
-          "named": true
-        },
-        {
-          "type": "boolean",
-          "named": true
-        },
-        {
-          "type": "cast_call",
-          "named": true
-        },
-        {
-          "type": "cast_prefix",
-          "named": true
-        },
-        {
-          "type": "char_literal",
-          "named": true
-        },
-        {
-          "type": "context",
-          "named": true
-        },
-        {
-          "type": "dereference",
-          "named": true
-        },
-        {
-          "type": "directive",
-          "named": true
-        },
-        {
-          "type": "directive_expression",
-          "named": true
-        },
-        {
-          "type": "enum",
-          "named": true
-        },
-        {
-          "type": "here_string",
           "named": true
         },
         {
@@ -6674,79 +6809,11 @@
           "named": true
         },
         {
-          "type": "index",
-          "named": true
-        },
-        {
-          "type": "inferred_member",
-          "named": true
-        },
-        {
           "type": "inline_keyword",
           "named": true
         },
         {
-          "type": "keyword",
-          "named": true
-        },
-        {
-          "type": "member",
-          "named": true
-        },
-        {
-          "type": "null",
-          "named": true
-        },
-        {
-          "type": "number",
-          "named": true
-        },
-        {
-          "type": "operator",
-          "named": true
-        },
-        {
-          "type": "operator_name",
-          "named": true
-        },
-        {
-          "type": "parenthesized_expression",
-          "named": true
-        },
-        {
-          "type": "polymorphic_type",
-          "named": true
-        },
-        {
-          "type": "postfix_cast",
-          "named": true
-        },
-        {
-          "type": "procedure",
-          "named": true
-        },
-        {
-          "type": "scope_identifier",
-          "named": true
-        },
-        {
           "type": "string",
-          "named": true
-        },
-        {
-          "type": "struct",
-          "named": true
-        },
-        {
-          "type": "struct_literal",
-          "named": true
-        },
-        {
-          "type": "uninitialized",
-          "named": true
-        },
-        {
-          "type": "xx_prefix",
           "named": true
         }
       ]
@@ -6925,6 +6992,10 @@
           "named": true
         },
         {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
           "type": "push_context_statement",
           "named": true
         },
@@ -6934,6 +7005,10 @@
         },
         {
           "type": "return_statement",
+          "named": true
+        },
+        {
+          "type": "return_types",
           "named": true
         },
         {
@@ -7008,6 +7083,10 @@
         },
         {
           "type": "array_type_prefix",
+          "named": true
+        },
+        {
+          "type": "assign_operator",
           "named": true
         },
         {
@@ -7112,6 +7191,18 @@
         },
         {
           "type": "procedure",
+          "named": true
+        },
+        {
+          "type": "procedure_body",
+          "named": true
+        },
+        {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
           "named": true
         },
         {
@@ -7293,6 +7384,14 @@
         },
         {
           "type": "procedure",
+          "named": true
+        },
+        {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
           "named": true
         },
         {
@@ -7663,6 +7762,14 @@
             "named": true
           },
           {
+            "type": "procedure_flag",
+            "named": true
+          },
+          {
+            "type": "return_types",
+            "named": true
+          },
+          {
             "type": "scope_identifier",
             "named": true
           },
@@ -8021,6 +8128,14 @@
           "named": true
         },
         {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
+          "named": true
+        },
+        {
           "type": "scope_identifier",
           "named": true
         },
@@ -8202,6 +8317,14 @@
           "named": true
         },
         {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
+          "named": true
+        },
+        {
           "type": "scope_identifier",
           "named": true
         },
@@ -8360,6 +8483,14 @@
           "named": true
         },
         {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
+          "named": true
+        },
+        {
           "type": "scope_identifier",
           "named": true
         },
@@ -8504,6 +8635,14 @@
         },
         {
           "type": "procedure",
+          "named": true
+        },
+        {
+          "type": "procedure_flag",
+          "named": true
+        },
+        {
+          "type": "return_types",
           "named": true
         },
         {
@@ -8756,6 +8895,14 @@
             "named": true
           },
           {
+            "type": "procedure_flag",
+            "named": true
+          },
+          {
+            "type": "return_types",
+            "named": true
+          },
+          {
             "type": "scope_identifier",
             "named": true
           },
@@ -8837,10 +8984,6 @@
     "named": false
   },
   {
-    "type": "#c_call",
-    "named": false
-  },
-  {
     "type": "#char",
     "named": false
   },
@@ -8849,27 +8992,7 @@
     "named": false
   },
   {
-    "type": "#compile_time",
-    "named": false
-  },
-  {
-    "type": "#compiler",
-    "named": false
-  },
-  {
     "type": "#complete",
-    "named": false
-  },
-  {
-    "type": "#cpp_method",
-    "named": false
-  },
-  {
-    "type": "#cpp_return_type_is_non_pod",
-    "named": false
-  },
-  {
-    "type": "#deprecated",
     "named": false
   },
   {
@@ -8877,23 +9000,11 @@
     "named": false
   },
   {
-    "type": "#dump",
-    "named": false
-  },
-  {
     "type": "#elsewhere",
     "named": false
   },
   {
-    "type": "#entry_point",
-    "named": false
-  },
-  {
     "type": "#exists",
-    "named": false
-  },
-  {
-    "type": "#expand",
     "named": false
   },
   {
@@ -8925,10 +9036,6 @@
     "named": false
   },
   {
-    "type": "#intrinsic",
-    "named": false
-  },
-  {
     "type": "#library",
     "named": false
   },
@@ -8953,27 +9060,7 @@
     "named": false
   },
   {
-    "type": "#no_alias",
-    "named": false
-  },
-  {
     "type": "#no_aoc",
-    "named": false
-  },
-  {
-    "type": "#no_call",
-    "named": false
-  },
-  {
-    "type": "#no_context",
-    "named": false
-  },
-  {
-    "type": "#no_debug",
-    "named": false
-  },
-  {
-    "type": "#no_padding",
     "named": false
   },
   {
@@ -8997,15 +9084,7 @@
     "named": false
   },
   {
-    "type": "#program_export",
-    "named": false
-  },
-  {
     "type": "#run",
-    "named": false
-  },
-  {
-    "type": "#runtime_support",
     "named": false
   },
   {
@@ -9045,31 +9124,11 @@
     "named": false
   },
   {
-    "type": "#symmetric",
-    "named": false
-  },
-  {
     "type": "#system_library",
     "named": false
   },
   {
-    "type": "#target_features",
-    "named": false
-  },
-  {
     "type": "#through",
-    "named": false
-  },
-  {
-    "type": "#type_info_no_size_complaint",
-    "named": false
-  },
-  {
-    "type": "#type_info_none",
-    "named": false
-  },
-  {
-    "type": "#type_info_procedures_are_void_pointers",
     "named": false
   },
   {
@@ -9078,18 +9137,6 @@
   },
   {
     "type": "$$",
-    "named": false
-  },
-  {
-    "type": "%=",
-    "named": false
-  },
-  {
-    "type": "&&=",
-    "named": false
-  },
-  {
-    "type": "&=",
     "named": false
   },
   {
@@ -9105,15 +9152,7 @@
     "named": false
   },
   {
-    "type": "*=",
-    "named": false
-  },
-  {
     "type": "+",
-    "named": false
-  },
-  {
-    "type": "+=",
     "named": false
   },
   {
@@ -9126,10 +9165,6 @@
   },
   {
     "type": "-",
-    "named": false
-  },
-  {
-    "type": "-=",
     "named": false
   },
   {
@@ -9153,10 +9188,6 @@
     "named": false
   },
   {
-    "type": "/=",
-    "named": false
-  },
-  {
     "type": ":",
     "named": false
   },
@@ -9174,14 +9205,6 @@
   },
   {
     "type": "<",
-    "named": false
-  },
-  {
-    "type": "<<<=",
-    "named": false
-  },
-  {
-    "type": "<<=",
     "named": false
   },
   {
@@ -9205,14 +9228,6 @@
     "named": false
   },
   {
-    "type": ">>=",
-    "named": false
-  },
-  {
-    "type": ">>>=",
-    "named": false
-  },
-  {
     "type": "?",
     "named": false
   },
@@ -9229,12 +9244,12 @@
     "named": false
   },
   {
-    "type": "^=",
+    "type": "`",
     "named": false
   },
   {
-    "type": "`",
-    "named": false
+    "type": "assign_operator",
+    "named": true
   },
   {
     "type": "block_comment",
@@ -9416,14 +9431,6 @@
   },
   {
     "type": "{",
-    "named": false
-  },
-  {
-    "type": "|=",
-    "named": false
-  },
-  {
-    "type": "||=",
     "named": false
   },
   {

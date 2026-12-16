@@ -38,10 +38,11 @@ const PROC_FLAGS = [
   "target_features",
 ];
 
-const STRUCT_FLAGS = [
-  "no_padding", "type_info_none", "type_info_no_size_complaint", "type_info_procedures_are_void_pointers",
-  "no_reset",
-];
+const STRUCT_FLAGS = ["no_padding", "type_info_no_size_complaint", "type_info_procedures_are_void_pointers"];
+
+// Binary operators with no other use. One token for the group keeps the tables narrow.
+const BINARY_OPS = ["||", "&&", "!=", "<=", ">=", ">", "%", "/", "&", "|", "^", ">>", "<<<", ">>>"];
+const COMPOUND_ASSIGN_OPS = ASSIGN_OPS.filter((op) => op !== "=");
 
 module.exports = grammar({
   name: "jai",
@@ -72,13 +73,14 @@ module.exports = grammar({
   conflicts: ($) => [
     [$._prefix, $._operand],
     [$._juxtaposed],
-    [$._code_body],
+    [$._prefix, $.code_directive],
     [$._prefix],
+    [$.return_types],
+    [$._operand, $.return_value],
+    [$._value],
     [$.declaration_modifier],
     [$._expression],
     [$._value, $.index],
-    [$.return_types],
-    [$._operand, $.return_value],
     [$.return_argument, $._operand],
     [$.directive_statement, $._prefix],
     [$.using_statement, $.declaration_modifier],
@@ -118,14 +120,14 @@ module.exports = grammar({
 
     block: ($) => seq("{", repeat($._statement), "}"),
 
-    expression_statement: ($) => seq($._expression, $._end),
+    expression_statement: ($) => seq($._expression, optional(seq($.procedure_body, optional($.arguments))), $._end),
 
     _expression_list: ($) => commaSep1($._expression),
 
     assignment: ($) =>
       seq(
         field("target", $._expression_list),
-        field("operator", choice(...ASSIGN_OPS)),
+        field("operator", choice("=", $.assign_operator)),
         field("value", commaSep1($._value)),
         $._end,
       ),
@@ -142,15 +144,15 @@ module.exports = grammar({
           seq(":", repeat1(seq(",", $._expression, optional(":"))), "=", $._decl_values, repeat($.declaration_flag)),
           seq("=", ":=", $._decl_values, repeat($.declaration_flag)),
           seq("=", ",", commaSep1(seq($._expression, optional("="))), ":=", $._decl_values, repeat($.declaration_flag)),
-          seq(":", optional(field("type", $._expression)), repeat($.declaration_flag), optional(seq(choice("=", ":"), $._decl_values, repeat($.declaration_flag)))),
+          seq(":", optional(field("type", $.declared_type)), repeat($.declaration_flag), optional(seq(choice("=", ":"), $._decl_values, repeat($.declaration_flag)))),
         ),
         $._end,
       ),
 
-    _decl_values: ($) => field("value", commaSep1($._value)),
+    _decl_values: ($) => field("value", commaSep1($._assigned_value)),
 
     declaration_modifier: ($) =>
-      choice(seq($.inferred_member, ",,"), seq("using", optional($.using_filter)), "#as", "#no_reset", seq("#program_export", optional($.string))),
+      choice(seq($.inferred_member, ",,"), seq("using", optional($.using_filter)), "#as", "#no_reset", seq($._proc_flag_name, optional($.string))),
 
     using_filter: ($) =>
       seq(field("kind", $.flag), optional(seq($._adjacent_paren, "(", commaSep($._expression), ")"))),
@@ -159,10 +161,7 @@ module.exports = grammar({
       choice(
         $.note,
         seq("#align", $._expression),
-        seq("#elsewhere", optional($.identifier), optional($.string)),
-        seq("#deprecated", optional($.string)),
         "#no_reset",
-        "#type_info_none",
       ),
 
     operator_name: () =>
@@ -191,6 +190,15 @@ module.exports = grammar({
       )),
 
     check_flag: () => choice("#no_abc", "#no_aoc"),
+
+    // The names of the directives that follow a procedure header, as one token each group.
+    _proc_flag_name: () => token(choice(...PROC_FLAGS.filter((name) => name !== "no_abc" && name !== "no_aoc").map((name) => `#${name}`))),
+
+    _struct_flag_name: () => token(choice(...STRUCT_FLAGS.map((name) => `#${name}`))),
+
+    _binary_op: () => token(choice(...BINARY_OPS)),
+
+    assign_operator: () => token(choice(...COMPOUND_ASSIGN_OPS)),
 
     static_if: ($) =>
       prec.right(seq(
@@ -308,11 +316,23 @@ module.exports = grammar({
       seq(repeat($._prefix), $._operand, repeat(choice($._postfix, seq(choice($._infix, alias($._keyword, $.keyword)), repeat($._prefix), $._operand), $._keyword_infix, $._juxtaposed))),
 
     // A value is an expression, or a brace literal.
-    _value: ($) => choice($._expression, $.brace_literal),
+    declared_type: ($) => $._expression,
+
+    // The braces after a procedure header.
+    procedure_body: ($) => $.block,
+
+    // A value: an expression with the body of a procedure after it. `#code x: T` and `#code x += 1`
+    // write a declaration or an assignment as a snippet, which the repeat after the expression covers.
+    _value: ($) =>
+      seq(choice($._expression, $.brace_literal), repeat(seq(choice(":", $.assign_operator), $._expression)), optional(seq($.procedure_body, optional($.arguments)))),
+
+    // A value that may be assigned: `set = #code it.score = it.score + 1`.
+    _assigned_value: ($) =>
+      seq(choice($._expression, $.brace_literal), repeat(seq(choice(":", "=", $.assign_operator), $._expression)), optional(seq($.procedure_body, optional($.arguments)))),
 
     _infix: ($) =>
       alias(
-        choice("||", "&&", "==", "!=", "<=", ">=", "<", ">", "+", "-", "%", "*", "/", "&", "|", "^", "<<", ">>", "<<<", ">>>", ".."),
+        choice($._binary_op, "==", "<", "+", "-", "*", "<<", ".."),
         $.operator,
       ),
 
@@ -323,7 +343,7 @@ module.exports = grammar({
         seq(alias("#from", $.directive), optional($.arguments)),
       ),
 
-    _keyword: () => choice("then", "else", "=>"),
+    _keyword: () => choice("then", "else", "=>", "#modify"),
 
     // Keywords of `ifx a then b else c` and the arrow of a lambda stay in the flat chain.
     _keyword_infix: ($) => prec.right(seq("=>", $.block)),
@@ -335,6 +355,10 @@ module.exports = grammar({
         $.xx_prefix,
         choice($.inline_keyword, "ifx", "#ifx", "interface"),
         alias(seq(choice("#run", "#insert", "#library", "#system_library", "#foreign_library", "#foreign_system_library"), optional($.directive_flags)), $.directive),
+        alias(
+          seq("#code", optional($.directive_flags), repeat(choice("#add_context", "#as", seq("using", optional($.using_filter))))),
+          $.directive,
+        ),
         alias(choice("#bake_arguments", "#bake_constants", "#dynamic_specialize", "#bytes", "#procedure_of_call"), $.directive),
         alias(seq("#type", optional($._loose_flags)), $.directive),
         alias(seq("#insert", optional($.directive_flags), $.parenthesized_expression), $.directive),
@@ -366,6 +390,7 @@ module.exports = grammar({
         $.uninitialized,
         $.operator_name,
         $.parenthesized_expression,
+        $.return_types,
         $.cast_call,
         $.struct_literal,
         $.array_literal,
@@ -381,7 +406,7 @@ module.exports = grammar({
     scope_identifier: ($) => seq("`", $.identifier),
 
     _postfix: ($) =>
-      choice($.arguments, $.index, $.member, $.dereference, $.struct_literal, $.array_literal, $.postfix_cast),
+      choice($.arguments, $.index, $.member, $.dereference, $.struct_literal, $.array_literal, $.postfix_cast, $.procedure_flag, $.return_types),
 
     // `f(a, b = 1, ..rest ,, allocator = x)`
     arguments: ($) =>
@@ -399,7 +424,7 @@ module.exports = grammar({
     call_argument: ($) =>
       choice(
         seq(optional(".."), $._value),
-        seq(field("name", $._expression), "=", optional(".."), field("value", $._value)),
+        seq(field("name", $._expression), "=", optional(".."), field("value", $._assigned_value)),
       ),
 
     index: ($) => seq(optional($._index_open), "[", $._expression, "]"),
@@ -436,13 +461,7 @@ module.exports = grammar({
 
     // `(a: int, b: int) -> int { ... }`. Without a body it is a procedure type. The scanner tells a
     // header from a parenthesized expression (`_header_paren`).
-    procedure: ($) =>
-      prec.right(
-        choice(
-          seq($.parameters, optional($.return_types), repeat($.procedure_flag), optional(field("body", $.block))),
-          seq($.return_types, repeat($.procedure_flag), optional(field("body", $.block))),
-        ),
-      ),
+    procedure: ($) => $.parameters,
 
     parameters: ($) => seq($._header_paren, $._parameter_list),
 
@@ -458,11 +477,12 @@ module.exports = grammar({
             seq(":=", field("default", $._value)),
             seq(":", optional(".."), optional(field("type", $._expression)), optional(seq("=", field("default", $._value)))),
           ),
-          repeat(choice($.note, seq("#deprecated", optional($.string)))),
+          repeat($.note),
         ),
         seq(optional(".."), $._expression),
       ),
 
+    // `-> int`, `-> int, bool` and `-> (a: int, b: int)`, after a parameter list or alone.
     return_types: ($) =>
       seq(
         "->",
@@ -481,9 +501,11 @@ module.exports = grammar({
 
     procedure_flag: ($) =>
       prec.right(choice(
-        ...PROC_FLAGS.map((name) => seq(`#${name}`, optional($.string))),
+        seq($._proc_flag_name, optional($.string)),
+        "#no_abc",
+        "#no_aoc",
         seq(choice("#foreign", "#elsewhere"), optional($.identifier), optional($.string)),
-        seq("#modify", choice($.block, $._expression)),
+        seq("#modify", $.block),
         $.inline_keyword,
       )),
 
@@ -506,7 +528,9 @@ module.exports = grammar({
 
     struct_flag: ($) =>
       choice(
-        ...STRUCT_FLAGS.map((name) => `#${name}`),
+        $._struct_flag_name,
+        $._proc_flag_name,
+        "#no_reset",
         seq("#align", $._expression),
         seq("#modify", choice($.block, $._expression)),
       ),
@@ -555,25 +579,7 @@ module.exports = grammar({
     run_directive: ($) => seq("#run", optional($.directive_flags), $.block),
 
     code_directive: ($) =>
-      prec.right(
-        seq(
-          "#code",
-          choice(
-            seq($.directive_flags, optional($._code_body)),
-            $._code_body,
-          ),
-        ),
-      ),
-
-    _code_body: ($) =>
-      choice(
-        $.block,
-        seq(
-          repeat(choice("#add_context", "#as", seq("using", optional($.using_filter)))),
-          $._expression,
-          optional(choice(seq(":", $._expression), seq(choice(...ASSIGN_OPS), $._expression))),
-        ),
-      ),
+      prec.right(choice(seq("#code", $.block), seq("#code", $.directive_flags, optional($.block)))),
 
     import_directive: ($) =>
       prec.right(seq("#import", optional(choice($.directive_flags, $._loose_flags)), $.string, repeat($.import_parameters))),

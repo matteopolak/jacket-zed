@@ -1,19 +1,22 @@
 ; Text objects for Zed's vim mode.
 
-(declaration
-  value: (procedure
-    body: (block
-      "{"
-      (_)* @function.inside
-      "}"))) @function.around
+(declaration name: (_) value: (procedure)) @function.around
+
+(procedure_body
+  (block
+    "{"
+    (_)* @function.inside
+    "}"))
 
 (declaration
+  name: (_)
   value: (struct
     "{"
     (_)* @class.inside
     "}")) @class.around
 
 (declaration
+  name: (_)
   value: (enum
     "{"
     (_)* @class.inside

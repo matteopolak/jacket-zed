@@ -19,14 +19,14 @@ divide :: (a: int, b: int) -> quotient: int, ok: bool {
           (identifier))
         (parameter
           (identifier)
-          (identifier)))
-      (return_types
-        (return_value
-          (identifier)
-          (identifier))
-        (return_value
-          (identifier)
-          (identifier)))
+          (identifier))))
+    (return_types
+      (return_value
+        (identifier)
+        (identifier)))
+    (identifier)
+    (identifier)
+    (procedure_body
       (block
         (if_statement
           (identifier)
@@ -68,10 +68,11 @@ first :: (items: [] $T, fallback: T = .{}) -> T {
         (parameter
           (identifier)
           (identifier)
-          (struct_literal)))
-      (return_types
-        (return_value
-          (identifier)))
+          (struct_literal))))
+    (return_types
+      (return_value
+        (identifier)))
+    (procedure_body
       (block
         (return_statement
           (return_argument
@@ -102,12 +103,12 @@ hook :: (data: *void) #c_call {}
         (parameter
           (identifier)
           (operator)
-          (identifier)))
-      (return_types
-        (return_value
-          (identifier)))
-      (procedure_flag
-        (identifier))))
+          (identifier))))
+    (return_types
+      (return_value
+        (identifier)
+        (procedure_flag
+          (identifier)))))
   (declaration
     (identifier)
     (procedure
@@ -115,8 +116,9 @@ hook :: (data: *void) #c_call {}
         (parameter
           (identifier)
           (operator)
-          (identifier)))
-      (procedure_flag)
+          (identifier))))
+    (procedure_flag)
+    (procedure_body
       (block))))
 
 ================================================================================

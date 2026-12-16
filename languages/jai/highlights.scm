@@ -53,7 +53,7 @@
 (enum_item (identifier) @constant)
 
 ; Types
-(declaration type: (identifier) @type)
+(declared_type (identifier) @type)
 (parameter type: (identifier) @type)
 (return_value (identifier) @type)
 (array_type_prefix (identifier) @type)
@@ -113,8 +113,9 @@
 
 [
   "::" ":=" ":" "=" "->" "=>" ".." "`" "$" "$$"
-  "+=" "-=" "*=" "/=" "%=" "&=" "|=" "^=" "<<=" ">>=" "<<<=" ">>>=" "&&=" "||="
 ] @operator
+
+(assign_operator) @operator
 
 [ ";" "," "." ",," ] @punctuation.delimiter
 

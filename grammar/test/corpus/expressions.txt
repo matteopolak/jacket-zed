@@ -102,7 +102,8 @@ letter := #char "A";
         (number))))
   (declaration
     (identifier)
-    (identifier)
+    (declared_type
+      (identifier))
     (struct_literal
       (field_initializer
         (identifier)
@@ -138,19 +139,22 @@ generic :: (list: [] $T) {}
 (source_file
   (declaration
     (identifier)
-    (array_type_prefix
-      (number))
-    (array_type_prefix
-      (number))
-    (identifier))
+    (declared_type
+      (array_type_prefix
+        (number))
+      (array_type_prefix
+        (number))
+      (identifier)))
   (declaration
     (identifier)
-    (array_type_prefix)
-    (identifier))
+    (declared_type
+      (array_type_prefix)
+      (identifier)))
   (declaration
     (identifier)
-    (array_type_prefix)
-    (identifier))
+    (declared_type
+      (array_type_prefix)
+      (identifier)))
   (declaration
     (identifier)
     (procedure
@@ -159,5 +163,6 @@ generic :: (list: [] $T) {}
           (identifier)
           (array_type_prefix)
           (polymorphic_type
-            (identifier))))
+            (identifier)))))
+    (procedure_body
       (block))))

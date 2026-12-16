@@ -127,10 +127,11 @@ work :: () -> int {
   (declaration
     (identifier)
     (procedure
-      (parameters)
-      (return_types
-        (return_value
-          (identifier)))
+      (parameters))
+    (return_types
+      (return_value
+        (identifier)))
+    (procedure_body
       (block
         (defer_statement
           (expression_statement
@@ -162,12 +163,14 @@ main :: () {
   (declaration
     (identifier)
     (procedure
-      (parameters)
+      (parameters))
+    (procedure_body
       (block
         (declaration
           (identifier)
           (procedure
-            (parameters)
+            (parameters))
+          (procedure_body
             (block
               (expression_statement
                 (identifier)
