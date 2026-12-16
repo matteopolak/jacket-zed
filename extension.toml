@@ -8,10 +8,8 @@ repository = "https://github.com/matteopolak/jacket-zed"
 
 [grammars.jai]
 repository = "https://github.com/matteopolak/jacket-zed"
-# A commit of this repository that holds the generated parser. It is a placeholder until the
-# repository is published: set it to the commit that carries grammar/src/parser.c. `just zed-stage`
-# writes a local repository and its commit here for a dev install.
-rev = "0000000000000000000000000000000000000000"
+# The commit of this repository that holds the generated parser.
+rev = "be7b3464b100cffd0e9b29d108572cf63164a458"
 path = "grammar"
 
 [language_servers.jailsp]
