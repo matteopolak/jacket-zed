@@ -142,6 +142,7 @@ module.exports = grammar({
       seq(
         field("target", $._expression_list),
         field("operator", "="),
+        optional(seq(",", commaSep1(seq($._expression, optional("="))), "=")),
         field("value", commaSep1($._value)),
         $._end,
       ),

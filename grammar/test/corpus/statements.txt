@@ -284,3 +284,40 @@ f :: () {
           (operator)
           (identifier)
           (block))))))
+
+================================================================================
+assignment that skips a name with a trailing equals
+================================================================================
+
+f :: () {
+    ok=, leaf.* = parse(leaf, *scope);
+    ok=, a, b = g();
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (constant_colon)
+    (procedure
+      (parameters))
+    (procedure_body
+      (block
+        (assignment
+          (identifier)
+          (identifier)
+          (dereference)
+          (identifier)
+          (arguments
+            (call_argument
+              (identifier))
+            (call_argument
+              (operator)
+              (identifier))))
+        (assignment
+          (identifier)
+          (identifier)
+          (identifier)
+          (identifier)
+          (arguments))))))
