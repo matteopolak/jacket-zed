@@ -3162,10 +3162,6 @@
           "named": true
         },
         {
-          "type": "call_argument",
-          "named": true
-        },
-        {
           "type": "cast_call",
           "named": true
         },

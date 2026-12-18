@@ -87,16 +87,12 @@ module.exports = grammar({
   word: ($) => $.identifier,
 
   conflicts: ($) => [
-    [$._prefix, $._operand],
-    [$._juxtaposed],
-    [$._prefix, $.code_directive],
     [$._prefix],
+    [$._prefix, $.code_directive],
     [$.return_types],
     [$._operand, $.return_value],
-    [$._value],
     [$.declaration_modifier],
     [$._expression],
-    [$._value, $.index],
     [$.return_argument, $._operand],
     [$.directive_statement, $._prefix],
     [$.using_statement, $.declaration_modifier],
@@ -341,11 +337,11 @@ module.exports = grammar({
     // A value: an expression with the body of a procedure after it. `#code x: T` and `#code x += 1`
     // write a declaration or an assignment as a snippet, which the repeat after the expression covers.
     _value: ($) =>
-      seq(choice($._expression, $.brace_literal), repeat(seq(choice(":", $.assign_operator), $._expression)), optional(seq($.procedure_body, optional($.arguments)))),
+      prec.right(seq(choice($._expression, $.brace_literal), repeat(seq(choice(":", $.assign_operator), $._expression)), optional(seq($.procedure_body, optional($.arguments))))),
 
     // A value that may be assigned: `set = #code it.score = it.score + 1`.
     _assigned_value: ($) =>
-      seq(choice($._expression, $.brace_literal), repeat(seq(choice(":", "=", $.assign_operator), $._expression)), optional(seq($.procedure_body, optional($.arguments)))),
+      prec.right(seq(choice($._expression, $.brace_literal), repeat(seq(choice(":", "=", $.assign_operator), $._expression)), optional(seq($.procedure_body, optional($.arguments))))),
 
     _infix: ($) =>
       alias(
@@ -357,7 +353,7 @@ module.exports = grammar({
     _juxtaposed: ($) =>
       choice(
         seq(choice($.cast_prefix, $.xx_prefix), repeat($._prefix), $._operand),
-        seq(alias("#from", $.directive), optional($.arguments)),
+        prec.right(seq(alias("#from", $.directive), optional($.arguments))),
       ),
 
     _keyword: () => choice("then", "else", "=>", "#modify"),
@@ -378,7 +374,6 @@ module.exports = grammar({
         ),
         alias(choice("#bake_arguments", "#bake_constants", "#dynamic_specialize", "#bytes", "#procedure_of_call"), $.directive),
         alias(seq("#type", optional($._loose_flags)), $.directive),
-        alias(seq("#insert", optional($.directive_flags), $.parenthesized_expression), $.directive),
         alias(seq("#insert", optional($.directive_flags), "(", $.identifier, "=", $.block, ")"), $.directive),
         $.array_type_prefix,
       ),
