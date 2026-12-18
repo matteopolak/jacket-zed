@@ -231,3 +231,56 @@ f :: () {
           (identifier)
           (operator)
           (number))))))
+
+================================================================================
+for loop forms
+================================================================================
+
+f :: () {
+    for 0..9 {}
+    for i: 0..9 {}
+    for < x, y: arr {}
+    for :outer v: items { break outer; }
+    for a: b .. c {}
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (constant_colon)
+    (procedure
+      (parameters))
+    (procedure_body
+      (block
+        (for_statement
+          (number)
+          (operator)
+          (number)
+          (block))
+        (for_statement
+          (identifier)
+          (number)
+          (operator)
+          (number)
+          (block))
+        (for_statement
+          (operator)
+          (identifier)
+          (identifier)
+          (identifier)
+          (block))
+        (for_statement
+          (identifier)
+          (identifier)
+          (identifier)
+          (block
+            (break_statement
+              (identifier))))
+        (for_statement
+          (identifier)
+          (identifier)
+          (operator)
+          (identifier)
+          (block))))))
