@@ -347,3 +347,58 @@ f :: () {
             (arguments
               (call_argument
                 (identifier)))))))))
+
+================================================================================
+dereference in parentheses before a value
+================================================================================
+
+f :: () {
+    node = (.*)table_add(node.children, key, new_node);
+    for (.*)plugins if it.message it.message(it, message);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (constant_colon)
+    (procedure
+      (parameters))
+    (procedure_body
+      (block
+        (assignment
+          (identifier)
+          (operator)
+          (operator)
+          (operator)
+          (operator)
+          (identifier)
+          (arguments
+            (call_argument
+              (identifier)
+              (member
+                (identifier)))
+            (call_argument
+              (identifier))
+            (call_argument
+              (identifier))))
+        (for_statement
+          (operator)
+          (operator)
+          (operator)
+          (operator)
+          (identifier)
+          (if_statement
+            (identifier)
+            (member
+              (identifier))
+            (expression_statement
+              (identifier)
+              (member
+                (identifier))
+              (arguments
+                (call_argument
+                  (identifier))
+                (call_argument
+                  (identifier))))))))))

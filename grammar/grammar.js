@@ -361,6 +361,7 @@ module.exports = grammar({
     _prefix: ($) =>
       choice(
         alias(choice("-", "+", "!", "~", "*", "<", "<<"), $.operator),
+        alias(seq("(", ".", "*", ")"), $.operator),
         $.cast_prefix,
         $.xx_prefix,
         choice($.inline_keyword, "interface"),
