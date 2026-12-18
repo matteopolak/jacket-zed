@@ -3034,14 +3034,6 @@
       "members": [
         {
           "type": "STRING",
-          "value": "then"
-        },
-        {
-          "type": "STRING",
-          "value": "else"
-        },
-        {
-          "type": "STRING",
           "value": "=>"
         },
         {
@@ -3122,14 +3114,6 @@
             {
               "type": "SYMBOL",
               "name": "inline_keyword"
-            },
-            {
-              "type": "STRING",
-              "value": "ifx"
-            },
-            {
-              "type": "STRING",
-              "value": "#ifx"
             },
             {
               "type": "STRING",
@@ -3561,8 +3545,75 @@
         {
           "type": "SYMBOL",
           "name": "inferred_member"
+        },
+        {
+          "type": "SYMBOL",
+          "name": "ifx_expression"
         }
       ]
+    },
+    "ifx_expression": {
+      "type": "PREC_RIGHT",
+      "value": 0,
+      "content": {
+        "type": "SEQ",
+        "members": [
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "ifx"
+              },
+              {
+                "type": "STRING",
+                "value": "#ifx"
+              }
+            ]
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_expression"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "STRING",
+                "value": "then"
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          },
+          {
+            "type": "SYMBOL",
+            "name": "_expression"
+          },
+          {
+            "type": "CHOICE",
+            "members": [
+              {
+                "type": "SEQ",
+                "members": [
+                  {
+                    "type": "STRING",
+                    "value": "else"
+                  },
+                  {
+                    "type": "SYMBOL",
+                    "name": "_expression"
+                  }
+                ]
+              },
+              {
+                "type": "BLANK"
+              }
+            ]
+          }
+        ]
+      }
     },
     "scope_identifier": {
       "type": "SEQ",

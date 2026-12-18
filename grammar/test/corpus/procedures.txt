@@ -78,15 +78,14 @@ first :: (items: [] $T, fallback: T = .{}) -> T {
       (block
         (return_statement
           (return_argument
-            (identifier)
-            (member
-              (identifier))
-            (keyword)
-            (identifier)
-            (index
-              (number))
-            (keyword)
-            (identifier)))))))
+            (ifx_expression
+              (identifier)
+              (member
+                (identifier))
+              (identifier)
+              (index
+                (number))
+              (identifier))))))))
 
 ================================================================================
 flags and foreign procedures

@@ -204,3 +204,67 @@ run :: () {
               (identifier))
             (call_argument
               (identifier))))))))
+
+================================================================================
+ifx without then
+================================================================================
+
+f :: () {
+    a := ifx n != 0 first else second;
+    b := ifx ok "yes" else ifx maybe "maybe" else "no";
+    c := #ifx OS == .WINDOWS 1 else 2;
+    print("%", ifx flag 6 else 4, x);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (constant_colon)
+    (procedure
+      (parameters))
+    (procedure_body
+      (block
+        (declaration
+          (identifier)
+          (ifx_expression
+            (identifier)
+            (operator)
+            (number)
+            (identifier)
+            (identifier)))
+        (declaration
+          (identifier)
+          (ifx_expression
+            (identifier)
+            (string
+              (string_content))
+            (ifx_expression
+              (identifier)
+              (string
+                (string_content))
+              (string
+                (string_content)))))
+        (declaration
+          (identifier)
+          (ifx_expression
+            (identifier)
+            (operator)
+            (inferred_member
+              (identifier))
+            (number)
+            (number)))
+        (expression_statement
+          (identifier)
+          (arguments
+            (call_argument
+              (string
+                (string_content)))
+            (call_argument
+              (ifx_expression
+                (identifier)
+                (number)
+                (number)))
+            (call_argument
+              (identifier))))))))

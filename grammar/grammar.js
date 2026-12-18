@@ -352,7 +352,7 @@ module.exports = grammar({
         prec.right(seq(alias("#from", $.directive), optional($.arguments))),
       ),
 
-    _keyword: () => choice("then", "else", "=>", "#modify"),
+    _keyword: () => choice("=>", "#modify"),
 
     // Keywords of `ifx a then b else c` and the arrow of a lambda stay in the flat chain.
     _keyword_infix: ($) => prec.right(seq("=>", $.block)),
@@ -362,7 +362,7 @@ module.exports = grammar({
         alias(choice("-", "+", "!", "~", "*", "<", "<<"), $.operator),
         $.cast_prefix,
         $.xx_prefix,
-        choice($.inline_keyword, "ifx", "#ifx", "interface"),
+        choice($.inline_keyword, "interface"),
         alias(seq(choice("#run", "#insert", "#library", "#system_library", "#foreign_library", "#foreign_system_library"), optional($.directive_flags)), $.directive),
         alias(
           seq("#code", optional($.directive_flags), repeat(choice("#add_context", "#as", seq("using", optional($.using_filter))))),
@@ -408,7 +408,12 @@ module.exports = grammar({
         $.polymorphic_type,
         $.directive_expression,
         $.inferred_member,
+        $.ifx_expression,
       ),
+
+    // `ifx cond then a else b`, where `then` may be left out: `ifx x 1 else 2`.
+    ifx_expression: ($) =>
+      prec.right(seq(choice("ifx", "#ifx"), $._expression, optional("then"), $._expression, optional(seq("else", $._expression)))),
 
     // `` `x `` names a variable of the calling scope.
     scope_identifier: ($) => seq("`", $.identifier),
