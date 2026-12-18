@@ -82,7 +82,7 @@ module.exports = grammar({
     $._error_sentinel,
   ],
 
-  extras: ($) => [/\s/, $.comment, $.block_comment],
+  extras: ($) => [/\s/, $.comment, $.block_comment, $.note],
 
   word: ($) => $.identifier,
 
@@ -122,7 +122,6 @@ module.exports = grammar({
         $.assignment,
         $.expression_statement,
         $.directive_statement,
-        $.note,
         $.asm_block,
       ),
 
@@ -171,7 +170,6 @@ module.exports = grammar({
 
     declaration_flag: ($) =>
       choice(
-        $.note,
         seq("#align", $._expression),
         "#no_reset",
       ),
@@ -489,7 +487,6 @@ module.exports = grammar({
             seq(":=", field("default", $._value)),
             seq(":", optional(".."), optional(field("type", $._expression)), optional(seq("=", field("default", $._value)))),
           ),
-          repeat($.note),
         ),
         seq(optional(".."), $._expression),
       ),
@@ -527,14 +524,13 @@ module.exports = grammar({
       seq(
         choice("struct", "union"),
         optional(alias($._parameter_list, $.parameters)),
-        repeat($.note),
         optional($.union_tag),
         repeat($.struct_flag),
         $.block,
       ),
 
     union_tag: ($) =>
-      seq($.identifier, choice(seq(":=", $._expression), seq(":", $._expression, optional(seq("=", $._expression)))), repeat($.note)),
+      seq($.identifier, choice(seq(":=", $._expression), seq(":", $._expression, optional(seq("=", $._expression))))),
 
     struct_flag: ($) =>
       choice(
@@ -549,7 +545,7 @@ module.exports = grammar({
       seq(
         choice("enum", "enum_flags"),
         optional($._expression),
-        repeat(choice($.note, "#specified", "#complete")),
+        repeat(choice("#specified", "#complete")),
         "{",
         repeat(choice($.enum_item, ";", ",")),
         "}",
@@ -557,7 +553,7 @@ module.exports = grammar({
 
     enum_item: ($) =>
       choice(
-        seq($.identifier, optional(seq(choice("::", "="), $._expression)), repeat($.note)),
+        seq($.identifier, optional(seq(choice("::", "="), $._expression))),
         seq("using", optional($.using_filter), $._expression),
         seq("#insert", $._expression),
         prec.right(

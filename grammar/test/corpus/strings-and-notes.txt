@@ -91,5 +91,4 @@ test_it :: () {} @test
       (parameters))
     (procedure_body
       (block))
-    (declaration_flag
-      (note))))
+    (note)))

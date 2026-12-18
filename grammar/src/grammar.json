@@ -83,10 +83,6 @@
         },
         {
           "type": "SYMBOL",
-          "name": "note"
-        },
-        {
-          "type": "SYMBOL",
           "name": "asm_block"
         }
       ]
@@ -730,10 +726,6 @@
     "declaration_flag": {
       "type": "CHOICE",
       "members": [
-        {
-          "type": "SYMBOL",
-          "name": "note"
-        },
         {
           "type": "SEQ",
           "members": [
@@ -4529,13 +4521,6 @@
                   ]
                 }
               ]
-            },
-            {
-              "type": "REPEAT",
-              "content": {
-                "type": "SYMBOL",
-                "name": "note"
-              }
             }
           ]
         },
@@ -4916,13 +4901,6 @@
           ]
         },
         {
-          "type": "REPEAT",
-          "content": {
-            "type": "SYMBOL",
-            "name": "note"
-          }
-        },
-        {
           "type": "CHOICE",
           "members": [
             {
@@ -5005,13 +4983,6 @@
               ]
             }
           ]
-        },
-        {
-          "type": "REPEAT",
-          "content": {
-            "type": "SYMBOL",
-            "name": "note"
-          }
         }
       ]
     },
@@ -5101,10 +5072,6 @@
             "type": "CHOICE",
             "members": [
               {
-                "type": "SYMBOL",
-                "name": "note"
-              },
-              {
                 "type": "STRING",
                 "value": "#specified"
               },
@@ -5184,13 +5151,6 @@
                   "type": "BLANK"
                 }
               ]
-            },
-            {
-              "type": "REPEAT",
-              "content": {
-                "type": "SYMBOL",
-                "name": "note"
-              }
             }
           ]
         },
@@ -6039,6 +5999,10 @@
     {
       "type": "SYMBOL",
       "name": "block_comment"
+    },
+    {
+      "type": "SYMBOL",
+      "name": "note"
     }
   ],
   "conflicts": [

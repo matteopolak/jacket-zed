@@ -970,10 +970,6 @@
           "named": true
         },
         {
-          "type": "note",
-          "named": true
-        },
-        {
           "type": "push_context_statement",
           "named": true
         },
@@ -1685,10 +1681,6 @@
         },
         {
           "type": "member",
-          "named": true
-        },
-        {
-          "type": "note",
           "named": true
         },
         {
@@ -2782,10 +2774,6 @@
           "named": true
         },
         {
-          "type": "note",
-          "named": true
-        },
-        {
           "type": "null",
           "named": true
         },
@@ -3091,10 +3079,6 @@
           "named": true
         },
         {
-          "type": "note",
-          "named": true
-        },
-        {
           "type": "push_context_statement",
           "named": true
         },
@@ -3255,10 +3239,6 @@
         },
         {
           "type": "member",
-          "named": true
-        },
-        {
-          "type": "note",
           "named": true
         },
         {
@@ -3947,10 +3927,6 @@
           "named": true
         },
         {
-          "type": "note",
-          "named": true
-        },
-        {
           "type": "null",
           "named": true
         },
@@ -4107,10 +4083,6 @@
         },
         {
           "type": "member",
-          "named": true
-        },
-        {
-          "type": "note",
           "named": true
         },
         {
@@ -4916,10 +4888,6 @@
             "named": true
           },
           {
-            "type": "note",
-            "named": true
-          },
-          {
             "type": "push_context_statement",
             "named": true
           },
@@ -5362,10 +5330,6 @@
             "named": true
           },
           {
-            "type": "note",
-            "named": true
-          },
-          {
             "type": "push_context_statement",
             "named": true
           },
@@ -5607,10 +5571,6 @@
           },
           {
             "type": "if_statement",
-            "named": true
-          },
-          {
-            "type": "note",
             "named": true
           },
           {
@@ -6484,10 +6444,6 @@
           "named": true
         },
         {
-          "type": "note",
-          "named": true
-        },
-        {
           "type": "null",
           "named": true
         },
@@ -6949,10 +6905,6 @@
         },
         {
           "type": "member",
-          "named": true
-        },
-        {
-          "type": "note",
           "named": true
         },
         {
@@ -7509,10 +7461,6 @@
           "named": true
         },
         {
-          "type": "note",
-          "named": true
-        },
-        {
           "type": "push_context_statement",
           "named": true
         },
@@ -7593,10 +7541,6 @@
           },
           {
             "type": "if_statement",
-            "named": true
-          },
-          {
-            "type": "note",
             "named": true
           },
           {
@@ -7844,10 +7788,6 @@
             "named": true
           },
           {
-            "type": "note",
-            "named": true
-          },
-          {
             "type": "push_context_statement",
             "named": true
           },
@@ -7914,10 +7854,6 @@
       "types": [
         {
           "type": "block",
-          "named": true
-        },
-        {
-          "type": "note",
           "named": true
         },
         {
@@ -8206,10 +8142,6 @@
         },
         {
           "type": "member",
-          "named": true
-        },
-        {
-          "type": "note",
           "named": true
         },
         {
@@ -8658,10 +8590,6 @@
           },
           {
             "type": "if_statement",
-            "named": true
-          },
-          {
-            "type": "note",
             "named": true
           },
           {
@@ -9287,7 +9215,8 @@
   },
   {
     "type": "note",
-    "named": true
+    "named": true,
+    "extra": true
   },
   {
     "type": "null",
