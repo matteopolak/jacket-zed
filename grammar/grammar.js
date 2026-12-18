@@ -518,9 +518,7 @@ module.exports = grammar({
         repeat($.note),
         optional($.union_tag),
         repeat($.struct_flag),
-        "{",
-        repeat($._statement),
-        "}",
+        $.block,
       ),
 
     union_tag: ($) =>

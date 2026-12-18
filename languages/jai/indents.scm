@@ -1,7 +1,6 @@
 [
   (block)
   (switch_body)
-  (struct)
   (enum)
   (brace_literal)
   (struct_literal)

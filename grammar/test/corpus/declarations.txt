@@ -110,22 +110,24 @@ Flags :: enum_flags {
   (declaration
     (identifier)
     (struct
-      (declaration
-        (identifier)
-        (identifier)
-        (declared_type
-          (identifier)))))
+      (block
+        (declaration
+          (identifier)
+          (identifier)
+          (declared_type
+            (identifier))))))
   (declaration
     (identifier)
     (struct
-      (declaration
-        (identifier)
-        (declared_type
-          (identifier)))
-      (declaration
-        (identifier)
-        (declared_type
-          (identifier)))))
+      (block
+        (declaration
+          (identifier)
+          (declared_type
+            (identifier)))
+        (declaration
+          (identifier)
+          (declared_type
+            (identifier))))))
   (declaration
     (identifier)
     (enum

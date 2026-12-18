@@ -74,16 +74,17 @@ test_it :: () {} @test
   (declaration
     (identifier)
     (struct
-      (declaration
-        (identifier)
-        (declared_type
-          (identifier)))
-      (note)
-      (declaration
-        (identifier)
-        (declared_type
-          (identifier)))
-      (note)))
+      (block
+        (declaration
+          (identifier)
+          (declared_type
+            (identifier)))
+        (note)
+        (declaration
+          (identifier)
+          (declared_type
+            (identifier)))
+        (note))))
   (declaration
     (identifier)
     (procedure
