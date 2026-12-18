@@ -11,9 +11,10 @@
 (declaration
   name: (_)
   value: (struct
-    "{"
-    (_)* @class.inside
-    "}")) @class.around
+    (block
+      "{"
+      (_)* @class.inside
+      "}"))) @class.around
 
 (declaration
   name: (_)
