@@ -97,7 +97,6 @@ module.exports = grammar({
     [$._operand, $.declaration_modifier],
     [$._expression],
     [$.return_argument, $._operand],
-    [$.directive_statement, $._prefix],
     [$.using_statement, $.declaration_modifier],
   ],
 
@@ -309,12 +308,7 @@ module.exports = grammar({
         seq("#scope_bind", "(", $._expression, ")", "(", commaSep($.identifier), ")", $._end),
         seq("#place", $._expression, $._end),
         seq("#overlay", "(", $._expression, ")"),
-        seq(
-          choice("#foreign_library", "#foreign_system_library", "#library", "#system_library", "#poke_name"),
-          optional($.directive_flags),
-          repeat(choice($._expression, ",")),
-          $._end,
-        ),
+        seq("#poke_name", optional($.directive_flags), $._expression, $._expression, $._end),
       ),
 
     directive_flags: ($) =>

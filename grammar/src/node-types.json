@@ -8841,14 +8841,6 @@
     "named": false
   },
   {
-    "type": "#foreign_library",
-    "named": false
-  },
-  {
-    "type": "#foreign_system_library",
-    "named": false
-  },
-  {
     "type": "#if",
     "named": false
   },
@@ -8862,10 +8854,6 @@
   },
   {
     "type": "#insert",
-    "named": false
-  },
-  {
-    "type": "#library",
     "named": false
   },
   {
@@ -8950,10 +8938,6 @@
   },
   {
     "type": "#string",
-    "named": false
-  },
-  {
-    "type": "#system_library",
     "named": false
   },
   {

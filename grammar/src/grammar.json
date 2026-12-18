@@ -2545,29 +2545,8 @@
           "type": "SEQ",
           "members": [
             {
-              "type": "CHOICE",
-              "members": [
-                {
-                  "type": "STRING",
-                  "value": "#foreign_library"
-                },
-                {
-                  "type": "STRING",
-                  "value": "#foreign_system_library"
-                },
-                {
-                  "type": "STRING",
-                  "value": "#library"
-                },
-                {
-                  "type": "STRING",
-                  "value": "#system_library"
-                },
-                {
-                  "type": "STRING",
-                  "value": "#poke_name"
-                }
-              ]
+              "type": "STRING",
+              "value": "#poke_name"
             },
             {
               "type": "CHOICE",
@@ -2582,20 +2561,12 @@
               ]
             },
             {
-              "type": "REPEAT",
-              "content": {
-                "type": "CHOICE",
-                "members": [
-                  {
-                    "type": "SYMBOL",
-                    "name": "_expression"
-                  },
-                  {
-                    "type": "STRING",
-                    "value": ","
-                  }
-                ]
-              }
+              "type": "SYMBOL",
+              "name": "_expression"
+            },
+            {
+              "type": "SYMBOL",
+              "name": "_expression"
             },
             {
               "type": "SYMBOL",
@@ -6026,10 +5997,6 @@
     [
       "return_argument",
       "_operand"
-    ],
-    [
-      "directive_statement",
-      "_prefix"
     ],
     [
       "using_statement",

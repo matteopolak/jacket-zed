@@ -92,9 +92,7 @@
   "#if" "#ifx" "#import" "#load" "#run" "#insert" "#code" "#assert" "#char" "#string"
   "#asm" "#through" "#complete" "#specified" "#module_parameters" "#scope_file" "#scope_module"
   "#scope_export" "#add_context" "#placeholder" "#scope_bind" "#place" "#overlay"
-  "#foreign_library" "#foreign_system_library" "#library" "#system_library" "#poke_name"
- 
-  "#exists" "#scope_ident" "#scope_parent" "#scope_make" "#must" "#discard" "#modify"
+  "#poke_name" "#exists" "#scope_ident" "#scope_parent" "#scope_make" "#must" "#discard" "#modify"
 ] @keyword.directive
 
 (dereference) @operator

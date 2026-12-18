@@ -181,3 +181,39 @@ main :: () {
           (identifier)
           (directive_expression
             (directive)))))))
+
+================================================================================
+library and poke_name directives
+================================================================================
+
+#library,system "libc";
+#system_library,link_always "m";
+libgl :: #foreign_library,no_dll "gl";
+#poke_name Math operator+;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (expression_statement
+    (directive)
+    (directive
+      (flag))
+    (string
+      (string_content)))
+  (expression_statement
+    (directive)
+    (directive
+      (flag))
+    (string
+      (string_content)))
+  (declaration
+    (identifier)
+    (constant_colon)
+    (directive)
+    (directive
+      (flag))
+    (string
+      (string_content)))
+  (directive_statement
+    (identifier)
+    (operator_name)))
