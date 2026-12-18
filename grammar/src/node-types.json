@@ -35,10 +35,6 @@
           "named": true
         },
         {
-          "type": "assign_operator",
-          "named": true
-        },
-        {
           "type": "block",
           "named": true
         },
@@ -389,10 +385,6 @@
           {
             "type": "=",
             "named": false
-          },
-          {
-            "type": "assign_operator",
-            "named": true
           }
         ]
       },
@@ -596,10 +588,6 @@
           },
           {
             "type": "array_type_prefix",
-            "named": true
-          },
-          {
-            "type": "assign_operator",
             "named": true
           },
           {
@@ -1234,10 +1222,6 @@
             "named": true
           },
           {
-            "type": "assign_operator",
-            "named": true
-          },
-          {
             "type": "block",
             "named": true
           },
@@ -1402,10 +1386,6 @@
         },
         {
           "type": "array_type_prefix",
-          "named": true
-        },
-        {
-          "type": "assign_operator",
           "named": true
         },
         {
@@ -2369,10 +2349,6 @@
           },
           {
             "type": "array_type_prefix",
-            "named": true
-          },
-          {
-            "type": "assign_operator",
             "named": true
           },
           {
@@ -4514,10 +4490,6 @@
             "named": true
           },
           {
-            "type": "assign_operator",
-            "named": true
-          },
-          {
             "type": "block",
             "named": true
           },
@@ -4682,10 +4654,6 @@
         },
         {
           "type": "array_type_prefix",
-          "named": true
-        },
-        {
-          "type": "assign_operator",
           "named": true
         },
         {
@@ -6029,10 +5997,6 @@
             "named": true
           },
           {
-            "type": "assign_operator",
-            "named": true
-          },
-          {
             "type": "block",
             "named": true
           },
@@ -7031,10 +6995,6 @@
         },
         {
           "type": "array_type_prefix",
-          "named": true
-        },
-        {
-          "type": "assign_operator",
           "named": true
         },
         {
@@ -9106,10 +9066,6 @@
   {
     "type": "`",
     "named": false
-  },
-  {
-    "type": "assign_operator",
-    "named": true
   },
   {
     "type": "block_comment",

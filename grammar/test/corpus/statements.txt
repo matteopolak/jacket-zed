@@ -185,3 +185,45 @@ main :: () {
         (expression_statement
           (identifier)
           (arguments))))))
+
+================================================================================
+compound assignment
+================================================================================
+
+f :: () {
+    count += 1;
+    flags.bits <<= 2;
+    total = total - 1;
+    snippet :: #code x -= 1;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (procedure
+      (parameters))
+    (procedure_body
+      (block
+        (expression_statement
+          (identifier)
+          (operator)
+          (number))
+        (expression_statement
+          (identifier)
+          (member
+            (identifier))
+          (operator)
+          (number))
+        (assignment
+          (identifier)
+          (identifier)
+          (operator)
+          (number))
+        (declaration
+          (identifier)
+          (directive)
+          (identifier)
+          (operator)
+          (number))))))

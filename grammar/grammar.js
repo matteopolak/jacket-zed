@@ -57,8 +57,8 @@ const DIRECTIVE_NAMES = [...new Set(Object.values(lexicon.directives).flat())]
   .sort();
 
 // Binary operators with no other use. One token for the group keeps the tables narrow.
-const BINARY_OPS = ["||", "&&", "!=", "<=", ">=", ">", "%", "/", "&", "|", "^", ">>", "<<<", ">>>"];
 const COMPOUND_ASSIGN_OPS = ASSIGN_OPS.filter((op) => op !== "=");
+const BINARY_OPS = ["||", "&&", "!=", "<=", ">=", ">", "%", "/", "&", "|", "^", ">>", "<<<", ">>>", ...COMPOUND_ASSIGN_OPS];
 
 module.exports = grammar({
   name: "jai",
@@ -138,7 +138,7 @@ module.exports = grammar({
     assignment: ($) =>
       seq(
         field("target", $._expression_list),
-        field("operator", choice("=", $.assign_operator)),
+        field("operator", "="),
         field("value", commaSep1($._value)),
         $._end,
       ),
@@ -207,8 +207,6 @@ module.exports = grammar({
     _struct_flag_name: () => token(choice(...STRUCT_FLAGS.map((name) => `#${name}`))),
 
     _binary_op: () => token(choice(...BINARY_OPS)),
-
-    assign_operator: () => token(choice(...COMPOUND_ASSIGN_OPS)),
 
     static_if: ($) =>
       prec.right(seq(
@@ -335,11 +333,11 @@ module.exports = grammar({
     // A value: an expression with the body of a procedure after it. `#code x: T` and `#code x += 1`
     // write a declaration or an assignment as a snippet, which the repeat after the expression covers.
     _value: ($) =>
-      prec.right(seq(choice($._expression, $.brace_literal), repeat(seq(choice(":", $.assign_operator), $._expression)), optional(seq($.procedure_body, optional($.arguments))))),
+      prec.right(seq(choice($._expression, $.brace_literal), repeat(seq(":", $._expression)), optional(seq($.procedure_body, optional($.arguments))))),
 
     // A value that may be assigned: `set = #code it.score = it.score + 1`.
     _assigned_value: ($) =>
-      prec.right(seq(choice($._expression, $.brace_literal), repeat(seq(choice(":", "=", $.assign_operator), $._expression)), optional(seq($.procedure_body, optional($.arguments))))),
+      prec.right(seq(choice($._expression, $.brace_literal), repeat(seq(choice(":", "="), $._expression)), optional(seq($.procedure_body, optional($.arguments))))),
 
     _infix: ($) =>
       alias(

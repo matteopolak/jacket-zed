@@ -115,8 +115,6 @@
   "::" ":=" ":" "=" "->" "=>" ".." "`" "$" "$$"
 ] @operator
 
-(assign_operator) @operator
-
 [ ";" "," "." ",," ] @punctuation.delimiter
 
 [ "(" ")" "[" "]" "{" "}" ".{" ".[" ] @punctuation.bracket
