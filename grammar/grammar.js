@@ -86,6 +86,8 @@ module.exports = grammar({
 
   word: ($) => $.identifier,
 
+  inline: ($) => [$._keyword_infix, $._juxtaposed],
+
   conflicts: ($) => [
     [$._prefix],
     [$._prefix, $.code_directive],

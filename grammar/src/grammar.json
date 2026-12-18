@@ -6076,7 +6076,10 @@
       "name": "_error_sentinel"
     }
   ],
-  "inline": [],
+  "inline": [
+    "_keyword_infix",
+    "_juxtaposed"
+  ],
   "supertypes": [],
   "reserved": {}
 }
