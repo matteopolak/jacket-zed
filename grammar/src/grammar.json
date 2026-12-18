@@ -615,8 +615,39 @@
           "type": "SEQ",
           "members": [
             {
-              "type": "SYMBOL",
-              "name": "inferred_member"
+              "type": "CHOICE",
+              "members": [
+                {
+                  "type": "SYMBOL",
+                  "name": "inferred_member"
+                },
+                {
+                  "type": "SEQ",
+                  "members": [
+                    {
+                      "type": "CHOICE",
+                      "members": [
+                        {
+                          "type": "ALIAS",
+                          "content": {
+                            "type": "STRING",
+                            "value": "-"
+                          },
+                          "named": true,
+                          "value": "operator"
+                        },
+                        {
+                          "type": "BLANK"
+                        }
+                      ]
+                    },
+                    {
+                      "type": "SYMBOL",
+                      "name": "number"
+                    }
+                  ]
+                }
+              ]
             },
             {
               "type": "STRING",
@@ -6073,6 +6104,10 @@
       "return_value"
     ],
     [
+      "declaration_modifier"
+    ],
+    [
+      "_prefix",
       "declaration_modifier"
     ],
     [

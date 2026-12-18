@@ -205,3 +205,39 @@ args: [*] *u8 = null;
       (operator)
       (identifier))
     (null)))
+
+================================================================================
+numbered union members
+================================================================================
+
+Kind :: union kind: s8 = 4 {
+    4,, a: u8;
+    -12,, c: s16 = ---;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (constant_colon)
+    (struct
+      (union_tag
+        (identifier)
+        (identifier)
+        (number))
+      (block
+        (declaration
+          (declaration_modifier
+            (number))
+          (identifier)
+          (declared_type
+            (identifier)))
+        (declaration
+          (declaration_modifier
+            (operator)
+            (number))
+          (identifier)
+          (declared_type
+            (identifier))
+          (uninitialized))))))
