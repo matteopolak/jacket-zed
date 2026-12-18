@@ -318,3 +318,32 @@ kind :: (a: int) -> Kind {
                   (expression_statement
                     (inferred_member
                       (identifier))))))))))))
+
+================================================================================
+ifx with only an else
+================================================================================
+
+f :: () {
+    stdin = ifx stdin != null else get_handle(STD_INPUT);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (constant_colon)
+    (procedure
+      (parameters))
+    (procedure_body
+      (block
+        (assignment
+          (identifier)
+          (ifx_expression
+            (identifier)
+            (operator)
+            (null)
+            (identifier)
+            (arguments
+              (call_argument
+                (identifier)))))))))
