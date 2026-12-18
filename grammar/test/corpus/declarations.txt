@@ -150,3 +150,30 @@ Flags :: enum_flags {
         (identifier))
       (enum_item
         (identifier)))))
+
+================================================================================
+flags after a struct body
+================================================================================
+
+Packet :: struct {
+    id: u32;
+    size: u16;
+} #no_padding;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (constant_colon)
+    (struct
+      (block
+        (declaration
+          (identifier)
+          (declared_type
+            (identifier)))
+        (declaration
+          (identifier)
+          (declared_type
+            (identifier))))
+      (struct_flag))))

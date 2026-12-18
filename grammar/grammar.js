@@ -523,13 +523,14 @@ module.exports = grammar({
     // -- types ------------------------------------------------------------------------------
 
     struct: ($) =>
-      seq(
+      prec.right(seq(
         choice("struct", "union"),
         optional(alias($._parameter_list, $.parameters)),
         optional($.union_tag),
         repeat($.struct_flag),
         $.block,
-      ),
+        repeat(alias($._struct_flag_name, $.struct_flag)),
+      )),
 
     union_tag: ($) =>
       seq($.identifier, choice(seq(":", "=", $._expression), seq(":", $._expression, optional(seq("=", $._expression))))),
