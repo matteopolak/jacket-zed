@@ -133,3 +133,43 @@ pause :: () {
         (asm_block
           (asm_item
             (identifier)))))))
+
+================================================================================
+value directives and for flags
+================================================================================
+
+main :: () {
+    if #compile_time return;
+    ctx := cast(*#Context) data;
+    for #v2 < items {}
+    here := #this;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (procedure
+      (parameters))
+    (procedure_body
+      (block
+        (if_statement
+          (directive_expression
+            (directive))
+          (return_statement))
+        (declaration
+          (identifier)
+          (cast_prefix
+            (operator)
+            (directive_expression
+              (directive)))
+          (identifier))
+        (for_statement
+          (operator)
+          (identifier)
+          (block))
+        (declaration
+          (identifier)
+          (directive_expression
+            (directive)))))))

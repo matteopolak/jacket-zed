@@ -92,3 +92,54 @@ test_it :: () {} @test
     (procedure_body
       (block))
     (note)))
+
+================================================================================
+notes after parameters, enum items and struct headers
+================================================================================
+
+run :: (a: int @unit(ms), b: float) {}
+
+Color :: enum {
+    Red   :: 1 @label("red");
+    Green @hidden;
+}
+
+Point :: struct @packed {
+    x: float;
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (identifier))
+        (note)
+        (parameter
+          (identifier)
+          (identifier))))
+    (procedure_body
+      (block)))
+  (declaration
+    (identifier)
+    (enum
+      (enum_item
+        (identifier)
+        (number))
+      (note)
+      (enum_item
+        (identifier))
+      (note)))
+  (declaration
+    (identifier)
+    (struct
+      (note)
+      (block
+        (declaration
+          (identifier)
+          (declared_type
+            (identifier)))))))
