@@ -9,7 +9,7 @@ repository = "https://github.com/matteopolak/jacket-zed"
 [grammars.jai]
 repository = "https://github.com/matteopolak/jacket-zed"
 # The commit of this repository that holds the generated parser.
-rev = "cf519388dae28a15ff9302c01552c8e25e8daaa0"
+rev = "7351c2fe63fe8cd2bac5148a5d01b02b7d375572"
 path = "grammar"
 
 [language_servers.jailsp]
