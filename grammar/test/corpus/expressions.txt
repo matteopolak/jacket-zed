@@ -167,3 +167,40 @@ generic :: (list: [] $T) {}
             (identifier)))))
     (procedure_body
       (block))))
+
+================================================================================
+context arguments after a double comma
+================================================================================
+
+run :: () {
+    work(a, b ,, allocator = pool);
+    work(a,, temp);
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (constant_colon)
+    (procedure
+      (parameters))
+    (procedure_body
+      (block
+        (expression_statement
+          (identifier)
+          (arguments
+            (call_argument
+              (identifier))
+            (call_argument
+              (identifier))
+            (call_argument
+              (identifier)
+              (identifier))))
+        (expression_statement
+          (identifier)
+          (arguments
+            (call_argument
+              (identifier))
+            (call_argument
+              (identifier))))))))

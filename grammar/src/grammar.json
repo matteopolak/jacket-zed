@@ -620,7 +620,11 @@
             },
             {
               "type": "STRING",
-              "value": ",,"
+              "value": ","
+            },
+            {
+              "type": "STRING",
+              "value": ","
             }
           ]
         },
@@ -3741,17 +3745,8 @@
     "_argument_separator": {
       "type": "REPEAT1",
       "content": {
-        "type": "CHOICE",
-        "members": [
-          {
-            "type": "STRING",
-            "value": ","
-          },
-          {
-            "type": "STRING",
-            "value": ",,"
-          }
-        ]
+        "type": "STRING",
+        "value": ","
       }
     },
     "call_argument": {
@@ -6019,6 +6014,10 @@
       "return_value"
     ],
     [
+      "declaration_modifier"
+    ],
+    [
+      "_operand",
       "declaration_modifier"
     ],
     [

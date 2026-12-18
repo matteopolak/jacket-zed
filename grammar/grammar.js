@@ -94,6 +94,7 @@ module.exports = grammar({
     [$.return_types],
     [$._operand, $.return_value],
     [$.declaration_modifier],
+    [$._operand, $.declaration_modifier],
     [$._expression],
     [$.return_argument, $._operand],
     [$.directive_statement, $._prefix],
@@ -169,7 +170,7 @@ module.exports = grammar({
     _decl_values: ($) => field("value", commaSep1($._assigned_value)),
 
     declaration_modifier: ($) =>
-      choice(seq($.inferred_member, ",,"), seq("using", optional($.using_filter)), "#as", "#no_reset", seq($._proc_flag_name, optional($.string))),
+      choice(seq($.inferred_member, ",", ","), seq("using", optional($.using_filter)), "#as", "#no_reset", seq($._proc_flag_name, optional($.string))),
 
     using_filter: ($) =>
       seq(field("kind", $.flag), optional(seq($._adjacent_paren, "(", commaSep($._expression), ")"))),
@@ -433,7 +434,7 @@ module.exports = grammar({
       ),
 
     // `,` between arguments and `,,` before the context arguments.
-    _argument_separator: () => repeat1(choice(",", ",,")),
+    _argument_separator: () => repeat1(","),
 
     call_argument: ($) =>
       choice(
