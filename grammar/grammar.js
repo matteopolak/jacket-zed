@@ -9,7 +9,15 @@
 // (`conflicts`).
 /* eslint-disable no-undef */
 
+const fs = require("fs");
 const lexicon = require("./lexicon.json");
+
+// Every directive jaic knows that no rule names on its own (`#file`, `#line`, `#this`, ...): the
+// names in the lexicon, less the ones this file writes as a token. One token for the group, from
+// a closed list, keeps the lexer from treating every `#name` as a possible match for each state.
+const OWN_DIRECTIVES = new Set(
+  [...fs.readFileSync(__filename, "utf8").matchAll(/"#([A-Za-z_]+)"/g)].map((m) => m[1]),
+);
 
 const PREC = {
   or: 1,
@@ -39,6 +47,14 @@ const PROC_FLAGS = [
 ];
 
 const STRUCT_FLAGS = ["no_padding", "type_info_no_size_complaint", "type_info_procedures_are_void_pointers"];
+
+const DIRECTIVE_NAMES = [...new Set(Object.values(lexicon.directives).flat())]
+  .filter(
+    (name) =>
+      !OWN_DIRECTIVES.has(name) &&
+      (lexicon.directives.value.includes(name) || !(PROC_FLAGS.includes(name) || STRUCT_FLAGS.includes(name))),
+  )
+  .sort();
 
 // Binary operators with no other use. One token for the group keeps the tables narrow.
 const BINARY_OPS = ["||", "&&", "!=", "<=", ">=", ">", "%", "/", "&", "|", "^", ">>", "<<<", ">>>"];
@@ -236,6 +252,7 @@ module.exports = grammar({
     for_statement: ($) =>
       seq(
         "for",
+        optional("#v2"),
         optional(seq(optional(choice("<", "*")), ":", $.identifier, repeat(seq(token.immediate("."), $.identifier)))),
         field("iterable", $._expression_list),
         optional(seq(":", $._expression)),
@@ -583,7 +600,7 @@ module.exports = grammar({
       prec.right(seq("#import", optional(choice($.directive_flags, $._loose_flags)), $.string, repeat($.import_parameters))),
 
     // Any other `#name`: `#file`, `#line`, `#this`, `#scope_current`, ...
-    directive: () => token(seq("#", /[A-Za-z_][A-Za-z0-9_]*/)),
+    directive: () => token(choice(...DIRECTIVE_NAMES.map((name) => `#${name}`), /#[A-Z][A-Za-z0-9_]*/)),
 
     asm_block: ($) => seq("#asm", commaSep($.identifier), "{", repeat($.asm_item), "}"),
 

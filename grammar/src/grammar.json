@@ -1616,6 +1616,18 @@
           "type": "CHOICE",
           "members": [
             {
+              "type": "STRING",
+              "value": "#v2"
+            },
+            {
+              "type": "BLANK"
+            }
+          ]
+        },
+        {
+          "type": "CHOICE",
+          "members": [
+            {
               "type": "SEQ",
               "members": [
                 {
@@ -5569,15 +5581,75 @@
     "directive": {
       "type": "TOKEN",
       "content": {
-        "type": "SEQ",
+        "type": "CHOICE",
         "members": [
           {
             "type": "STRING",
-            "value": "#"
+            "value": "#caller_code"
+          },
+          {
+            "type": "STRING",
+            "value": "#caller_location"
+          },
+          {
+            "type": "STRING",
+            "value": "#compile_time"
+          },
+          {
+            "type": "STRING",
+            "value": "#distinct"
+          },
+          {
+            "type": "STRING",
+            "value": "#else"
+          },
+          {
+            "type": "STRING",
+            "value": "#endif"
+          },
+          {
+            "type": "STRING",
+            "value": "#file"
+          },
+          {
+            "type": "STRING",
+            "value": "#filepath"
+          },
+          {
+            "type": "STRING",
+            "value": "#ifdef"
+          },
+          {
+            "type": "STRING",
+            "value": "#isa"
+          },
+          {
+            "type": "STRING",
+            "value": "#line"
+          },
+          {
+            "type": "STRING",
+            "value": "#location"
+          },
+          {
+            "type": "STRING",
+            "value": "#procedure_name"
+          },
+          {
+            "type": "STRING",
+            "value": "#scope_caller"
+          },
+          {
+            "type": "STRING",
+            "value": "#scope_current"
+          },
+          {
+            "type": "STRING",
+            "value": "#this"
           },
           {
             "type": "PATTERN",
-            "value": "[A-Za-z_][A-Za-z0-9_]*"
+            "value": "#[A-Z][A-Za-z0-9_]*"
           }
         ]
       }
