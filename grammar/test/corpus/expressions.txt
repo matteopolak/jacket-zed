@@ -268,3 +268,53 @@ f :: () {
                 (number)))
             (call_argument
               (identifier))))))))
+
+================================================================================
+ifx with a block after else
+================================================================================
+
+kind :: (a: int) -> Kind {
+    return ifx a == 1 then .One
+    else ifx a == 2 then .Two
+    else { assert(false); .Three;};
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (constant_colon)
+    (procedure
+      (parameters
+        (parameter
+          (identifier)
+          (identifier))))
+    (return_types
+      (return_value
+        (identifier)))
+    (procedure_body
+      (block
+        (return_statement
+          (return_argument
+            (ifx_expression
+              (identifier)
+              (operator)
+              (number)
+              (inferred_member
+                (identifier))
+              (ifx_expression
+                (identifier)
+                (operator)
+                (number)
+                (inferred_member
+                  (identifier))
+                (block
+                  (expression_statement
+                    (identifier)
+                    (arguments
+                      (call_argument
+                        (boolean))))
+                  (expression_statement
+                    (inferred_member
+                      (identifier))))))))))))

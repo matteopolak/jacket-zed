@@ -413,7 +413,7 @@ module.exports = grammar({
 
     // `ifx cond then a else b`, where `then` may be left out: `ifx x 1 else 2`.
     ifx_expression: ($) =>
-      prec.right(seq(choice("ifx", "#ifx"), $._expression, optional("then"), $._expression, optional(seq("else", $._expression)))),
+      prec.right(seq(choice("ifx", "#ifx"), $._expression, optional("then"), $._expression, optional(seq("else", choice($._expression, $.block))))),
 
     // `` `x `` names a variable of the calling scope.
     scope_identifier: ($) => seq("`", $.identifier),
