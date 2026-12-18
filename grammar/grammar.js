@@ -254,7 +254,6 @@ module.exports = grammar({
         optional(seq(optional(choice("<", "*")), ":", $.identifier, repeat(seq(token.immediate("."), $.identifier)))),
         field("iterable", $._expression_list),
         optional(seq(":", $._expression)),
-        optional(seq("..", $._expression)),
         repeat($.check_flag),
         optional("then"),
         field("body", $._statement),
