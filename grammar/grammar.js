@@ -421,11 +421,14 @@ module.exports = grammar({
           choice("ifx", "#ifx"),
           $._expression,
           choice(
-            seq(optional("then"), $._expression, optional(seq("else", choice($._expression, $.block)))),
-            seq("else", choice($._expression, $.block)),
+            seq(optional("then"), $._ifx_branch, optional(seq("else", $._ifx_branch))),
+            seq("else", $._ifx_branch),
           ),
         ),
       ),
+
+    // A branch is a value, a block, or an assignment used as a statement: `ifx a then x = 1 else x = 2`.
+    _ifx_branch: ($) => prec.right(choice(seq($._expression, optional(seq("=", $._expression))), $.block)),
 
     // `` `x `` names a variable of the calling scope.
     scope_identifier: ($) => seq("`", $.identifier),
