@@ -217,3 +217,22 @@ libgl :: #foreign_library,no_dll "gl";
   (directive_statement
     (identifier)
     (operator_name)))
+
+================================================================================
+assert with a named argument
+================================================================================
+
+#assert(false, message = "Unsupported OS");
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (directive_statement
+    (procedure
+      (parameters
+        (parameter
+          (boolean))
+        (parameter
+          (identifier)
+          (string
+            (string_content)))))))

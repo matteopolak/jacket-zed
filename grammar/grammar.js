@@ -490,7 +490,7 @@ module.exports = grammar({
             seq(":", optional(".."), optional(field("type", $._expression)), optional(seq("=", field("default", $._value)))),
           ),
         ),
-        seq(optional(".."), $._expression),
+        seq(optional(".."), $._expression, optional(seq("=", field("default", $._value)))),
       ),
 
     // `-> int`, `-> int, bool` and `-> (a: int, b: int)`, after a parameter list or alone.
