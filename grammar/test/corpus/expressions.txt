@@ -157,6 +157,7 @@ generic :: (list: [] $T) {}
       (identifier)))
   (declaration
     (identifier)
+    (constant_colon)
     (procedure
       (parameters
         (parameter

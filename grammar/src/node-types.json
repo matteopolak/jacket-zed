@@ -2117,6 +2117,11 @@
     }
   },
   {
+    "type": "constant_colon",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "continue_statement",
     "named": true,
     "fields": {},
@@ -2536,6 +2541,10 @@
         },
         {
           "type": "char_literal",
+          "named": true
+        },
+        {
+          "type": "constant_colon",
           "named": true
         },
         {
@@ -4007,6 +4016,10 @@
         },
         {
           "type": "char_literal",
+          "named": true
+        },
+        {
+          "type": "constant_colon",
           "named": true
         },
         {
@@ -9009,14 +9022,6 @@
   },
   {
     "type": ":",
-    "named": false
-  },
-  {
-    "type": "::",
-    "named": false
-  },
-  {
-    "type": ":=",
     "named": false
   },
   {

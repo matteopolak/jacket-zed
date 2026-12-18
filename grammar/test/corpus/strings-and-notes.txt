@@ -34,6 +34,7 @@ SQL
 (source_file
   (declaration
     (identifier)
+    (constant_colon)
     (here_string
       (here_tag)
       (string_content)
@@ -73,6 +74,7 @@ test_it :: () {} @test
 (source_file
   (declaration
     (identifier)
+    (constant_colon)
     (struct
       (block
         (declaration
@@ -87,6 +89,7 @@ test_it :: () {} @test
         (note))))
   (declaration
     (identifier)
+    (constant_colon)
     (procedure
       (parameters))
     (procedure_body
@@ -113,6 +116,7 @@ Point :: struct @packed {
 (source_file
   (declaration
     (identifier)
+    (constant_colon)
     (procedure
       (parameters
         (parameter
@@ -126,9 +130,11 @@ Point :: struct @packed {
       (block)))
   (declaration
     (identifier)
+    (constant_colon)
     (enum
       (enum_item
         (identifier)
+        (constant_colon)
         (number))
       (note)
       (enum_item
@@ -136,6 +142,7 @@ Point :: struct @packed {
       (note)))
   (declaration
     (identifier)
+    (constant_colon)
     (struct
       (note)
       (block

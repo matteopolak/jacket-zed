@@ -14,6 +14,6 @@
 
 (declaration
   name: (identifier) @name
-  "::") @item
+  (constant_colon)) @item
 
 (enum_item (identifier) @name) @item

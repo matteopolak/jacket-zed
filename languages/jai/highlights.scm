@@ -23,7 +23,7 @@
 
 (declaration
   name: (identifier) @constant
-  "::")
+  (constant_colon))
 
 (declaration
   name: (identifier) @function
@@ -110,9 +110,10 @@
 ; Operators and punctuation
 (operator) @operator
 (operator_name) @operator
+(constant_colon) @operator
 
 [
-  "::" ":=" ":" "=" "->" "=>" ".." "`" "$" "$$"
+  ":" "=" "->" "=>" ".." "`" "$" "$$"
 ] @operator
 
 [ ";" "," "." ",," ] @punctuation.delimiter

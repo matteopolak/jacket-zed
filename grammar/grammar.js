@@ -152,15 +152,19 @@ module.exports = grammar({
         repeat($.declaration_modifier),
         field("name", $._expression_list),
         choice(
-          seq("::", $._decl_values, repeat($.declaration_flag)),
-          seq(":=", $._decl_values, repeat($.declaration_flag)),
+          seq($.constant_colon, $._decl_values, repeat($.declaration_flag)),
+          seq(":", "=", $._decl_values, repeat($.declaration_flag)),
           seq(":", repeat1(seq(",", $._expression, optional(":"))), "=", $._decl_values, repeat($.declaration_flag)),
-          seq("=", ":=", $._decl_values, repeat($.declaration_flag)),
-          seq("=", ",", commaSep1(seq($._expression, optional("="))), ":=", $._decl_values, repeat($.declaration_flag)),
-          seq(":", optional(field("type", $.declared_type)), repeat($.declaration_flag), optional(seq(choice("=", ":"), $._decl_values, repeat($.declaration_flag)))),
+          seq("=", ":", "=", $._decl_values, repeat($.declaration_flag)),
+          seq("=", ",", commaSep1(seq($._expression, optional("="))), ":", "=", $._decl_values, repeat($.declaration_flag)),
+          seq(":", field("type", $.declared_type), repeat($.declaration_flag), optional(seq(choice("=", ":"), $._decl_values, repeat($.declaration_flag)))),
+          seq(":", repeat($.declaration_flag)),
         ),
         $._end,
       ),
+
+    // `::`, which makes a declaration a constant.
+    constant_colon: () => seq(":", ":"),
 
     _decl_values: ($) => field("value", commaSep1($._assigned_value)),
 
@@ -236,7 +240,7 @@ module.exports = grammar({
     while_statement: ($) =>
       seq(
         "while",
-        optional(choice(seq(":", $.identifier), seq(optional("`"), $.identifier, ":="))),
+        optional(choice(seq(":", $.identifier), seq(optional("`"), $.identifier, ":", "="))),
         field("condition", $._expression),
         repeat($.check_flag),
         optional("then"),
@@ -484,7 +488,6 @@ module.exports = grammar({
           optional(choice("$", "$$")),
           field("name", $.identifier),
           choice(
-            seq(":=", field("default", $._value)),
             seq(":", optional(".."), optional(field("type", $._expression)), optional(seq("=", field("default", $._value)))),
           ),
         ),
@@ -503,7 +506,7 @@ module.exports = grammar({
 
     return_value: ($) =>
       prec.right(choice(
-        seq($.identifier, ":=", $._expression, optional("#must")),
+        seq($.identifier, ":", "=", $._expression, optional("#must")),
         seq($.identifier, ":", $._expression, optional(seq("=", $._expression)), optional("#must")),
         seq($._expression, optional("#must")),
       )),
@@ -530,7 +533,7 @@ module.exports = grammar({
       ),
 
     union_tag: ($) =>
-      seq($.identifier, choice(seq(":=", $._expression), seq(":", $._expression, optional(seq("=", $._expression))))),
+      seq($.identifier, choice(seq(":", "=", $._expression), seq(":", $._expression, optional(seq("=", $._expression))))),
 
     struct_flag: ($) =>
       choice(
@@ -553,7 +556,7 @@ module.exports = grammar({
 
     enum_item: ($) =>
       choice(
-        seq($.identifier, optional(seq(choice("::", "="), $._expression))),
+        seq($.identifier, optional(seq(choice($.constant_colon, "="), $._expression))),
         seq("using", optional($.using_filter), $._expression),
         seq("#insert", $._expression),
         prec.right(

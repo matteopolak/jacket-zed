@@ -126,6 +126,7 @@ work :: () -> int {
 (source_file
   (declaration
     (identifier)
+    (constant_colon)
     (procedure
       (parameters))
     (return_types
@@ -162,6 +163,7 @@ main :: () {
 (source_file
   (declaration
     (identifier)
+    (constant_colon)
     (procedure
       (parameters))
     (procedure_body
@@ -202,6 +204,7 @@ f :: () {
 (source_file
   (declaration
     (identifier)
+    (constant_colon)
     (procedure
       (parameters))
     (procedure_body
@@ -223,6 +226,7 @@ f :: () {
           (number))
         (declaration
           (identifier)
+          (constant_colon)
           (directive)
           (identifier)
           (operator)

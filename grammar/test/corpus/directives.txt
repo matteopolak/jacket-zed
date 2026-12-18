@@ -17,6 +17,7 @@ lib :: #library,system "kernel32";
           (string_content)))))
   (declaration
     (identifier)
+    (constant_colon)
     (directive_expression
       (import_directive
         (string
@@ -26,6 +27,7 @@ lib :: #library,system "kernel32";
       (string_content)))
   (declaration
     (identifier)
+    (constant_colon)
     (directive)
     (directive
       (flag))
@@ -52,6 +54,7 @@ table :: #run build_table();
 (source_file
   (declaration
     (identifier)
+    (constant_colon)
     (directive)
     (identifier)
     (arguments))
@@ -83,11 +86,13 @@ table :: #run build_table();
     (block
       (declaration
         (identifier)
+        (constant_colon)
         (string
           (string_content))))
     (block
       (declaration
         (identifier)
+        (constant_colon)
         (string
           (string_content))))))
 
@@ -103,6 +108,7 @@ snippet :: #code a + b;
 (source_file
   (declaration
     (identifier)
+    (constant_colon)
     (directive)
     (identifier)
     (operator)
@@ -126,6 +132,7 @@ pause :: () {
 (source_file
   (declaration
     (identifier)
+    (constant_colon)
     (procedure
       (parameters))
     (procedure_body
@@ -150,6 +157,7 @@ main :: () {
 (source_file
   (declaration
     (identifier)
+    (constant_colon)
     (procedure
       (parameters))
     (procedure_body

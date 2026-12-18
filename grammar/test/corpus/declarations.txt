@@ -12,6 +12,7 @@ ratio: float;
 (source_file
   (declaration
     (identifier)
+    (constant_colon)
     (number))
   (declaration
     (identifier)
@@ -109,6 +110,7 @@ Flags :: enum_flags {
 (source_file
   (declaration
     (identifier)
+    (constant_colon)
     (struct
       (block
         (declaration
@@ -118,6 +120,7 @@ Flags :: enum_flags {
             (identifier))))))
   (declaration
     (identifier)
+    (constant_colon)
     (struct
       (block
         (declaration
@@ -130,15 +133,18 @@ Flags :: enum_flags {
             (identifier))))))
   (declaration
     (identifier)
+    (constant_colon)
     (enum
       (identifier)
       (enum_item
         (identifier))
       (enum_item
         (identifier)
+        (constant_colon)
         (number))))
   (declaration
     (identifier)
+    (constant_colon)
     (enum
       (enum_item
         (identifier))

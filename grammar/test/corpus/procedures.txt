@@ -12,6 +12,7 @@ divide :: (a: int, b: int) -> quotient: int, ok: bool {
 (source_file
   (declaration
     (identifier)
+    (constant_colon)
     (procedure
       (parameters
         (parameter
@@ -58,6 +59,7 @@ first :: (items: [] $T, fallback: T = .{}) -> T {
 (source_file
   (declaration
     (identifier)
+    (constant_colon)
     (procedure
       (parameters
         (parameter
@@ -98,6 +100,7 @@ hook :: (data: *void) #c_call {}
 (source_file
   (declaration
     (identifier)
+    (constant_colon)
     (procedure
       (parameters
         (parameter
@@ -111,6 +114,7 @@ hook :: (data: *void) #c_call {}
           (identifier)))))
   (declaration
     (identifier)
+    (constant_colon)
     (procedure
       (parameters
         (parameter
