@@ -177,3 +177,31 @@ Packet :: struct {
           (declared_type
             (identifier))))
       (struct_flag))))
+
+================================================================================
+enum item with a colon and a pointer array
+================================================================================
+
+Kind :: enum_flags {
+    READ: EPOLLIN;
+}
+
+args: [*] *u8 = null;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (constant_colon)
+    (enum
+      (enum_item
+        (identifier)
+        (identifier))))
+  (declaration
+    (identifier)
+    (declared_type
+      (array_type_prefix)
+      (operator)
+      (identifier))
+    (null)))

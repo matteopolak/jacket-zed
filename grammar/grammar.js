@@ -382,7 +382,7 @@ module.exports = grammar({
     cast_flag: () => seq(",", choice(...lexicon.cast_flags)),
 
     // `[4]`, `[]`, `[..]` in front of an element type.
-    array_type_prefix: ($) => seq($._array_type_open, "[", optional(choice("..", $._expression)), "]"),
+    array_type_prefix: ($) => seq($._array_type_open, "[", optional(choice("..", "*", $._expression)), "]"),
 
     _operand: ($) =>
       choice(
@@ -556,7 +556,7 @@ module.exports = grammar({
 
     enum_item: ($) =>
       choice(
-        seq($.identifier, optional(seq(choice($.constant_colon, "="), $._expression))),
+        seq($.identifier, optional(seq(choice($.constant_colon, "=", ":"), $._expression))),
         seq("using", optional($.using_filter), $._expression),
         seq("#insert", $._expression),
         prec.right(
