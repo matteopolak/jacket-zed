@@ -371,7 +371,7 @@ module.exports = grammar({
         ),
         alias(choice("#bake_arguments", "#bake_constants", "#dynamic_specialize", "#bytes", "#procedure_of_call"), $.directive),
         alias(seq("#type", optional($._loose_flags)), $.directive),
-        alias(seq("#insert", optional($.directive_flags), "(", $.identifier, "=", $.block, ")"), $.directive),
+        alias(seq("#insert", optional($.directive_flags), "(", $.identifier, "=", choice($.block, seq(choice("break", "continue"), optional($.identifier))), ")"), $.directive),
         $.array_type_prefix,
       ),
 

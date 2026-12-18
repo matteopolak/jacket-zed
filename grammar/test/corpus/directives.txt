@@ -236,3 +236,36 @@ assert with a named argument
           (identifier)
           (string
             (string_content)))))))
+
+================================================================================
+insert with a break
+================================================================================
+
+f :: () {
+    for items {
+        #insert(break=break outer) body;
+    }
+}
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (declaration
+    (identifier)
+    (constant_colon)
+    (procedure
+      (parameters))
+    (procedure_body
+      (block
+        (for_statement
+          (identifier)
+          (block
+            (expression_statement
+              (directive)
+              (directive)
+              (directive)
+              (directive)
+              (directive)
+              (directive)
+              (directive)
+              (identifier))))))))
