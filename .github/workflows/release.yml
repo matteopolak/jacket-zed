@@ -1,0 +1,24 @@
+# A version tag (v0.2.0) opens a pull request to zed-industries/extensions
+# that moves the extension to that tag and version. The tag must match the
+# version in extension.toml.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: read
+
+jobs:
+  zed-extensions:
+    name: Update the Zed extension list
+    runs-on: ubuntu-latest
+    steps:
+      - uses: huacnlee/zed-extension-action@82920ff0876879f65ffbcfa3403589114a8919c6 # v2.0.0
+        with:
+          extension-name: jacket-jai
+          push-to: matteopolak/extensions
+        env:
+          # A token with the repo and workflow scopes, able to push to the fork above.
+          COMMITTER_TOKEN: ${{ secrets.COMMITTER_TOKEN }}
